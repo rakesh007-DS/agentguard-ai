@@ -60,3 +60,8 @@ app.include_router(provider_health_router)
 from backend.app.api.agents import router as agents_router
 
 app.include_router(agents_router)
+
+
+from backend.app.api.multi_agents import router as multi_agents_router
+
+app.include_router(multi_agents_router)
