@@ -4,12 +4,24 @@ import httpx
 
 
 class ProviderError(Exception):
-    pass
+    def __init__(
+        self,
+        message: str,
+        status_code: int | None = None,
+        retryable: bool = False
+    ):
+        super().__init__(message)
+        self.status_code = status_code
+        self.retryable = retryable
 
 
 class LLMProvider:
-
-    def __init__(self, name: str, base_url: str, api_key: str):
+    def __init__(
+        self,
+        name: str,
+        base_url: str,
+        api_key: str
+    ):
         self.name = name
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
@@ -41,23 +53,39 @@ class LLMProvider:
 
                 response.raise_for_status()
                 data = response.json()
+                content = data["choices"][0]["message"]["content"]
 
         except httpx.HTTPStatusError as error:
+            status = error.response.status_code
+
             raise ProviderError(
-                f"{self.name}: HTTP {error.response.status_code}"
+                f"{self.name}: HTTP {status}",
+                status_code=status,
+                retryable=status in {408, 429, 500, 502, 503, 504}
             ) from None
 
         except httpx.RequestError:
             raise ProviderError(
-                f"{self.name}: connection failed"
+                f"{self.name}: connection failed",
+                retryable=True
             ) from None
 
-        latency = round((perf_counter() - start) * 1000, 2)
+        except (ValueError, KeyError, IndexError, TypeError):
+            raise ProviderError(
+                f"{self.name}: invalid response"
+            ) from None
+
+        if not isinstance(content, str) or not content.strip():
+            raise ProviderError(
+                f"{self.name}: empty response"
+            )
 
         return {
             "provider": self.name,
             "model": data.get("model", model),
-            "content": data["choices"][0]["message"]["content"],
+            "content": content,
             "usage": data.get("usage", {}),
-            "latency_ms": latency
+            "latency_ms": round(
+                (perf_counter() - start) * 1000, 2
+            )
         }

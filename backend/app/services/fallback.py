@@ -1,6 +1,7 @@
 from time import perf_counter
 
 from backend.app.providers.client import ProviderError
+from backend.app.services.retry import execute_with_retry
 
 
 async def execute_with_fallback(
@@ -11,29 +12,27 @@ async def execute_with_fallback(
     start = perf_counter()
 
     candidates = [
-        (
-            decision["provider"],
-            decision["model"]
-        ),
-        (
-            "openrouter",
-            "recursive/flint-v1.1:free"
-        )
+        (decision["provider"], decision["model"]),
+        ("openrouter", "recursive/flint-v1.1:free")
     ]
 
+    candidates = list(dict.fromkeys(candidates))
     attempts = []
 
     for provider_name, model in candidates:
         try:
-            result = await providers[provider_name].chat(
+            result = await execute_with_retry(
+                provider=providers[provider_name],
                 model=model,
-                messages=messages
+                messages=messages,
+                max_retries=1
             )
 
             attempts.append({
                 "provider": provider_name,
                 "model": model,
-                "status": "success"
+                "status": "success",
+                "retry_count": result["retry_count"]
             })
 
             return {
@@ -45,11 +44,15 @@ async def execute_with_fallback(
                 )
             }
 
-        except ProviderError:
+        except ProviderError as error:
             attempts.append({
                 "provider": provider_name,
                 "model": model,
-                "status": "failed"
+                "status": "failed",
+                "error": str(error)
             })
+
+            if error.status_code in {400, 413, 422}:
+                raise
 
     raise ProviderError("All available providers failed")
