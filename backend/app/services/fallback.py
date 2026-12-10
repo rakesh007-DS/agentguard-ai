@@ -1,3 +1,4 @@
+import logging
 from time import perf_counter
 
 from backend.app.providers.client import ProviderError
@@ -79,4 +80,7 @@ async def execute_with_fallback(
         finally:
             breaker.release_probe()
 
+    logging.getLogger(__name__).error(
+        "Provider execution failed: %s", attempts
+    )
     raise ProviderError("All available providers failed")

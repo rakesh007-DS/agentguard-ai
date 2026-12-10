@@ -26,7 +26,13 @@ class LLMProvider:
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
 
-    async def chat(self, model: str, messages: list[dict]):
+    async def chat(
+        self,
+        model: str,
+        messages: list[dict],
+        max_tokens: int = 512,
+        json_mode: bool = False
+    ):
 
         if not self.api_key:
             raise ProviderError(
@@ -47,7 +53,11 @@ class LLMProvider:
                         "model": model,
                         "messages": messages,
                         "temperature": 0.2,
-                        "max_tokens": 512
+                        "max_tokens": max_tokens,
+                        **(
+                            {"response_format": {"type": "json_object"}}
+                            if json_mode else {}
+                        )
                     }
                 )
 
