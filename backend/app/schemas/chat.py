@@ -15,3 +15,10 @@ class ChatRequest(BaseModel):
         min_length=1,
         max_length=50
     )
+
+
+class AutoChatRequest(BaseModel):
+    prompt: str = Field(
+        min_length=1,
+        max_length=20000
+    )

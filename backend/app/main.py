@@ -38,3 +38,8 @@ def list_models():
 
 
 app.include_router(chat_router)
+
+
+from backend.app.api.routing import router as routing_router
+
+app.include_router(routing_router)
