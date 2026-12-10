@@ -43,3 +43,8 @@ app.include_router(chat_router)
 from backend.app.api.routing import router as routing_router
 
 app.include_router(routing_router)
+
+
+from backend.app.api.monitoring import router as monitoring_router
+
+app.include_router(monitoring_router)
