@@ -3,6 +3,9 @@ from pathlib import Path
 from datetime import datetime, timezone
 from uuid import uuid4
 
+from backend.app.services.pricing import estimate_cost
+
+
 DB_PATH = (
     Path(__file__).resolve().parents[3]
     / "data"
@@ -34,10 +37,26 @@ def init_db():
                 latency_ms REAL,
                 fallback_used INTEGER,
                 retry_count INTEGER,
-                status TEXT NOT NULL
+                status TEXT NOT NULL,
+                estimated_cost_usd REAL
             )
         """)
+
+        columns = {
+            row["name"]
+            for row in connection.execute(
+                "PRAGMA table_info(requests)"
+            )
+        }
+
+        if "estimated_cost_usd" not in columns:
+            connection.execute("""
+                ALTER TABLE requests
+                ADD COLUMN estimated_cost_usd REAL
+            """)
+
         connection.commit()
+
     finally:
         connection.close()
 
@@ -46,12 +65,24 @@ def log_request(result, decision, status="success"):
     usage = result.get("usage") or {}
     request_id = str(uuid4())
 
+    cost = estimate_cost(
+        result.get("provider"),
+        result.get("model"),
+        usage.get("prompt_tokens"),
+        usage.get("completion_tokens")
+    )
+
     connection = get_connection()
 
     try:
         connection.execute("""
-            INSERT INTO requests VALUES (
-                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+            INSERT INTO requests (
+                id, timestamp, provider, model,
+                complexity, input_tokens, output_tokens,
+                total_tokens, latency_ms, fallback_used,
+                retry_count, status, estimated_cost_usd
+            ) VALUES (
+                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
             )
         """, (
             request_id,
@@ -66,9 +97,12 @@ def log_request(result, decision, status="success"):
             int(result["fallback_used"])
                 if "fallback_used" in result else None,
             result.get("retry_count"),
-            status
+            status,
+            cost
         ))
+
         connection.commit()
+
     finally:
         connection.close()
 
@@ -86,5 +120,6 @@ def get_requests(limit=50):
         """, (limit,)).fetchall()
 
         return [dict(row) for row in rows]
+
     finally:
         connection.close()

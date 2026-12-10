@@ -1,5 +1,7 @@
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import os
+
+from dotenv import dotenv_values
 
 
 def estimate_cost(provider, model, input_tokens, output_tokens):
@@ -14,18 +16,40 @@ def estimate_cost(provider, model, input_tokens, output_tokens):
     if prefix is None:
         return None
 
-    input_price = os.getenv(f"{prefix}_INPUT_PRICE")
-    output_price = os.getenv(f"{prefix}_OUTPUT_PRICE")
+    config = dotenv_values(".env")
 
-    if input_price is None or output_price is None:
-        return None
+    input_price = os.getenv(
+        f"{prefix}_INPUT_PRICE",
+        config.get(f"{prefix}_INPUT_PRICE")
+    )
+
+    output_price = os.getenv(
+        f"{prefix}_OUTPUT_PRICE",
+        config.get(f"{prefix}_OUTPUT_PRICE")
+    )
 
     if input_tokens is None or output_tokens is None:
         return None
 
-    cost = (
-        Decimal(str(input_tokens)) * Decimal(input_price)
-        + Decimal(str(output_tokens)) * Decimal(output_price)
-    ) / Decimal("1000000")
+    try:
+        values = [
+            Decimal(str(value))
+            for value in (
+                input_tokens, output_tokens,
+                input_price, output_price
+            )
+        ]
 
-    return float(round(cost, 10))
+        if any(not v.is_finite() or v < 0 for v in values):
+            return None
+
+        inputs, outputs, ip, op = values
+
+        cost = (
+            inputs * ip + outputs * op
+        ) / Decimal("1000000")
+
+        return float(round(cost, 10))
+
+    except (InvalidOperation, ValueError, TypeError):
+        return None

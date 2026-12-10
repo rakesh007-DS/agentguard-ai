@@ -8,6 +8,10 @@ def get_analytics():
         summary = dict(connection.execute("""
             SELECT
                 COUNT(*) AS total_requests,
+                SUM(estimated_cost_usd)
+                    AS estimated_cost_usd,
+                COUNT(estimated_cost_usd)
+                    AS priced_requests,
                 COUNT(CASE WHEN status = 'success'
                     THEN 1 END) AS successful_requests,
                 COUNT(CASE WHEN status = 'failed'

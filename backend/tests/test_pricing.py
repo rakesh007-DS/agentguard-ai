@@ -46,3 +46,11 @@ def test_free_model(monkeypatch):
         100,
         100
     ) == 0
+
+
+@pytest.fixture(autouse=True)
+def isolate_pricing_config(monkeypatch):
+    monkeypatch.setattr(
+        "backend.app.services.pricing.dotenv_values",
+        lambda *args, **kwargs: {}
+    )
