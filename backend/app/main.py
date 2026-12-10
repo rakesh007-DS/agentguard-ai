@@ -1,5 +1,9 @@
 from fastapi import FastAPI
 
+from backend.app.api.chat import router as chat_router
+from backend.app.core.models import MODEL_CATALOG
+
+
 app = FastAPI(
     title="AgentGuard AI",
     description="Intelligent Control Plane for AI Agents",
@@ -29,5 +33,8 @@ def health():
 def list_models():
     return {
         "object": "list",
-        "data": []
+        "data": MODEL_CATALOG
     }
+
+
+app.include_router(chat_router)
