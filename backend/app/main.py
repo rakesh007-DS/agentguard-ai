@@ -48,3 +48,10 @@ app.include_router(routing_router)
 from backend.app.api.monitoring import router as monitoring_router
 
 app.include_router(monitoring_router)
+
+
+from backend.app.api.provider_health import (
+    router as provider_health_router
+)
+
+app.include_router(provider_health_router)
