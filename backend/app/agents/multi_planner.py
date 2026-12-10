@@ -8,6 +8,7 @@ from backend.app.services.fallback import execute_with_fallback
 async def plan_next_step(prompt, tools, history):
 
     instructions = """
+Return raw JSON only. Do not include Markdown, code fences, explanations or additional text.
 You are a multi-step AI agent planner.
 
 Use the available tools to solve the user's request.
