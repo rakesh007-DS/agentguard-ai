@@ -86,4 +86,7 @@ from backend.app.security.authentication import (
     AuthenticationMiddleware
 )
 
+from backend.app.security.rate_limit import RateLimitMiddleware
+
+app.add_middleware(RateLimitMiddleware)
 app.add_middleware(AuthenticationMiddleware)

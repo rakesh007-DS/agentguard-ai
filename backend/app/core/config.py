@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     app_port: int = 8000
     log_level: str = "INFO"
 
+    agentguard_rate_limit_enabled: bool = False
+    agentguard_rate_limit_requests: int = 10
+
     agentguard_auth_required: bool = False
     agentguard_access_key: SecretStr = SecretStr("")
 
