@@ -14,3 +14,7 @@ node_modules/
 evaluation/training/*_labels.jsonl
 evaluation/training/*.csv
 models/*.joblib
+
+# Local evaluation artifacts
+evaluation/results/
+evaluation/training/*_labels.backup.jsonl
