@@ -65,3 +65,11 @@ app.include_router(agents_router)
 from backend.app.api.multi_agents import router as multi_agents_router
 
 app.include_router(multi_agents_router)
+
+
+# AgentGuard security integration
+from backend.app.security.middleware import SecurityMiddleware
+from backend.app.api.security import router as security_router
+
+app.add_middleware(SecurityMiddleware)
+app.include_router(security_router)
