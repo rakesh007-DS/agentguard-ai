@@ -1,0 +1,1024 @@
+<title>AgentGuard Ops Arena</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A 3D view of AI agent requests moving through a security gateway to local, hosted and frontier models. Click a node to inspect it, start traffic, simulate a provider outage, and read fallbacks, blocked calls, latency, throughput and cost savings.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Direction: calm, exact, a little technical. An instrument panel in a dim control room.
+   One accent (signal cyan) used for the live state and the throughput trace only.
+   Type: IBM Plex Sans for the interface, IBM Plex Mono for every figure. */
+:root {
+  --bg: #0d1115;
+  --surface: #141a20;
+  --surface-2: #1b232b;
+  --line: rgba(231, 235, 239, 0.08);
+  --fg: #e7ebef;
+  --fg-2: #9aa6b2;
+  --fg-3: #66727e;
+  --accent: #5ccfd6;
+  --ok: #74b87e;
+  --warn: #d9a441;
+  --crit: #e5534b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 14px/1.5 "IBM Plex Sans", system-ui, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px 24px;
+}
+.app { display: grid; gap: 16px; max-width: 1200px; margin: 0 auto; min-width: 0; }
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 16px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand svg { flex: none; }
+h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; text-wrap: balance; }
+.sub { color: var(--fg-2); font-size: 13px; }
+.status { display: inline-flex; align-items: center; gap: 8px; font: 400 12px/1 "IBM Plex Mono", monospace; color: var(--fg-2); white-space: nowrap; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--fg-3); display: inline-block; }
+.status.live { color: var(--fg); }
+.status.live i { background: var(--accent); }
+
+.stage-wrap { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+#scene { display: block; width: 100%; height: clamp(340px, 64vh, 640px); cursor: grab; touch-action: none; }
+#scene:active { cursor: grabbing; }
+.hint { position: absolute; left: 16px; bottom: 14px; right: 16px; font: 400 12px/1.6 "IBM Plex Mono", monospace; color: var(--fg-3); pointer-events: none; }
+kbd {
+  font: 400 11px/1 "IBM Plex Mono", monospace; color: var(--fg-2);
+  border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;
+  padding: 3px 6px; background: var(--surface);
+}
+
+.intro { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; transition: opacity 0.9s ease; }
+.intro.gone { opacity: 0; }
+.intro b { display: block; font-size: clamp(32px, 5.5vw, 56px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; }
+.intro span { display: block; margin-top: 8px; font: 400 14px/1.4 "IBM Plex Mono", monospace; color: var(--accent); }
+.intro p { margin: 16px 0 0; color: var(--fg-2); font-size: 14px; }
+
+.outage-banner {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+  font: 400 12px/1 "IBM Plex Mono", monospace; color: var(--bg); background: var(--warn);
+  padding: 8px 12px; border-radius: 8px; display: none; white-space: nowrap;
+}
+.outage-banner.on { display: block; }
+
+#toasts { position: absolute; top: 16px; right: 16px; display: grid; gap: 8px; width: min(280px, 70%); pointer-events: none; }
+.toast {
+  background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--c, var(--accent));
+  border-radius: 8px; padding: 12px; animation: tin 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.toast.out { opacity: 0; transform: translateX(12px); }
+.toast b { display: block; font-size: 13px; font-weight: 500; color: var(--fg); }
+.toast span { display: block; font-size: 12px; color: var(--fg-2); margin-top: 2px; }
+@keyframes tin { from { opacity: 0; transform: translateX(16px); } }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font: 400 12px/1.2 "IBM Plex Mono", monospace; color: var(--fg-2); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend span::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+.legend .c-agent { --c: #d9b35c; }
+.legend .c-cheap { --c: #74b87e; }
+.legend .c-mid { --c: #d9a441; }
+.legend .c-strong { --c: #a58de0; }
+.legend .c-block { --c: #e5534b; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+button {
+  font: 500 13px/1 "IBM Plex Sans", system-ui, sans-serif; color: var(--fg);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 16px; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+button:hover { border-color: rgba(231, 235, 239, 0.2); background: var(--surface-2); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+button.primary:hover { background: #ffffff; }
+button.danger:hover { color: var(--crit); border-color: rgba(229, 83, 75, 0.45); }
+button:disabled { opacity: 0.5; cursor: default; }
+
+/* Stats: one strip with hairline dividers, the score spans two cells */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stat { padding: 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.stat .k { color: var(--fg-2); font-size: 12px; }
+.stat .v { font: 400 22px/1.2 "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; margin-top: 8px; overflow-wrap: anywhere; color: var(--fg); }
+.stat .v.ok { color: var(--ok); }
+.stat .v.warn { color: var(--warn); }
+.stat .v.crit { color: var(--crit); }
+.stat.score { grid-column: span 2; }
+.stat.score .v { font-size: 32px; }
+@media (max-width: 560px) { .stat.score { grid-column: span 2; } }
+
+.grid2 { display: grid; grid-template-columns: 1fr; gap: 16px; min-width: 0; }
+@media (min-width: 820px) { .grid2 { grid-template-columns: 1.25fr 1fr; } }
+.stack { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.panel h2 { margin: 0 0 12px; font-size: 13px; color: var(--fg-2); font-weight: 500; }
+
+#spark { display: block; width: 100%; height: 120px; }
+.bar { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--c); transition: width 0.4s ease; border-radius: 3px; }
+.row { margin-top: 16px; font-size: 13px; color: var(--fg); }
+.row:first-of-type { margin-top: 0; }
+.row .sub { font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+
+#inspect { min-height: 72px; }
+#inspect b { font-weight: 500; font-size: 16px; }
+.tag { display: inline-block; font: 400 11px/1 "IBM Plex Mono", monospace; padding: 4px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle; border: 1px solid currentColor; }
+.tag.ok { color: var(--ok); }
+.tag.crit { color: var(--crit); }
+
+.ach { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.badge { border: 1px dashed var(--line); border-radius: 8px; padding: 12px; font-size: 13px; color: var(--fg-3); }
+.badge.on { border-style: solid; border-color: var(--line); color: var(--fg); background: var(--surface-2); }
+.badge.on::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--accent)); margin-right: 8px; vertical-align: middle; }
+
+.log { list-style: none; margin: 0; padding: 0; font: 400 12px/1.6 "IBM Plex Mono", monospace; color: var(--fg-2); max-height: 260px; overflow-y: auto; }
+.log li { padding: 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.log .t-ok { color: var(--fg-2); }
+.log .t-warn { color: var(--warn); }
+.log .t-crit { color: var(--crit); }
+.log .t-info { color: var(--fg); }
+
+footer { color: var(--fg-3); font-size: 12px; padding-top: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar > i, button, .intro, .toast { transition: none; animation: none; }
+}
+</style>
+
+<div class="app">
+  <header>
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2 22 12 12 22 2 12Z" fill="none" stroke="#5ccfd6" stroke-width="1.6"/>
+        <path d="M12 7v10M7 12h10" stroke="#5ccfd6" stroke-width="1.2" stroke-opacity="0.6"/>
+      </svg>
+      <div>
+        <h1>AgentGuard Ops Arena</h1>
+        <div class="sub">Requests pass through the gateway, route to a model, and fall back when a provider fails.</div>
+      </div>
+    </div>
+    <div class="status" id="live"><i></i><span>Paused</span></div>
+  </header>
+
+  <div class="stage-wrap">
+    <canvas id="scene" role="img" aria-label="3D view of agents, gateway and models. Click an agent or model to inspect it."></canvas>
+    <div class="intro" id="intro">
+      <div>
+        <b>AgentGuard</b>
+        <span>Ops arena</span>
+        <p>Live view of agent requests moving through the gateway.</p>
+      </div>
+    </div>
+    <div class="outage-banner" id="outage-banner">Cheap model outage. Rerouting.</div>
+    <div id="toasts" aria-live="polite"></div>
+    <div class="hint">Drag to orbit · Scroll to zoom · Click a node to inspect · <kbd>Space</kbd> pause · <kbd>S</kbd> spawn</div>
+  </div>
+
+  <div class="legend">
+    <span class="c-agent">Agents</span>
+    <span class="c-cheap">Cheap model</span>
+    <span class="c-mid">Mid model</span>
+    <span class="c-strong">Strong model</span>
+    <span class="c-block">Blocked or failed</span>
+  </div>
+
+  <div class="controls" role="group" aria-label="Simulation controls">
+    <button class="primary" id="toggle">Pause traffic</button>
+    <button id="spawn">Spawn request</button>
+    <button id="mode">Routing: smart</button>
+    <button id="fail">Cheap failure rate: 0%</button>
+    <button class="danger" id="outage">Simulate cheap outage</button>
+    <button id="copy">Copy snapshot</button>
+  </div>
+
+  <div class="stats" aria-live="polite">
+    <div class="stat score"><div class="k">Guard score</div><div class="v" id="s-score">0</div></div>
+    <div class="stat"><div class="k">Clean streak</div><div class="v" id="s-streak">0</div></div>
+    <div class="stat"><div class="k">Requests</div><div class="v" id="s-req">0</div></div>
+    <div class="stat"><div class="k">Success</div><div class="v ok" id="s-ok">—</div></div>
+    <div class="stat"><div class="k">Median latency</div><div class="v" id="s-lat">—</div></div>
+    <div class="stat"><div class="k">Self-healed</div><div class="v warn" id="s-fb">0</div></div>
+    <div class="stat"><div class="k">Threats blocked</div><div class="v crit" id="s-blk">0</div></div>
+    <div class="stat"><div class="k">Saved vs strong</div><div class="v ok" id="s-save">$0.0000</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="panel">
+        <h2>Throughput, last 40 seconds</h2>
+        <canvas id="spark" aria-label="Requests per second over the last 40 seconds"></canvas>
+        <div class="sub" style="margin-top:8px"><span class="mono" id="s-rps" style="color:var(--fg)">0.0</span> requests per second</div>
+      </div>
+      <div class="panel">
+        <h2>Model share</h2>
+        <div class="row">Cheap, local <span id="p-cheap" class="sub">0%</span></div>
+        <div class="bar" style="--c:#74b87e"><i id="b-cheap"></i></div>
+        <div class="row">Mid, hosted <span id="p-mid" class="sub">0%</span></div>
+        <div class="bar" style="--c:#d9a441"><i id="b-mid"></i></div>
+        <div class="row">Strong, frontier <span id="p-strong" class="sub">0%</span></div>
+        <div class="bar" style="--c:#a58de0"><i id="b-strong"></i></div>
+        <p class="sub" style="margin:16px 0 0">Costs and latencies are simulated for this demo, not measured provider figures.</p>
+      </div>
+      <div class="panel">
+        <h2>Achievements</h2>
+        <div class="ach" id="ach"></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="panel">
+        <h2>Inspector</h2>
+        <div id="inspect"><span class="sub">Click an agent or model in the arena.</span></div>
+      </div>
+      <div class="panel">
+        <h2>Event log</h2>
+        <ul class="log" id="log"><li class="t-info">Fleet online. Traffic starts after the intro.</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>Simulated demo. Three.js and plain JavaScript, no backend.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const AGENTS = [
+    { name: "Finance",    hex: 0xd9b35c, css: "#d9b35c" },
+    { name: "Support",    hex: 0xe0877d, css: "#e0877d" },
+    { name: "GitHub Eng", hex: 0x7fb3e6, css: "#7fb3e6" },
+    { name: "Data",       hex: 0xb89ae0, css: "#b89ae0" },
+    { name: "Docs",       hex: 0x74b87e, css: "#74b87e" }
+  ];
+  // Hypothetical per-request costs and nominal latencies (simulation only).
+  const MODELS = {
+    cheap:  { name: "Ollama local", tier: "cheap",  cost: 0.0003, lat: 180,  hex: 0x74b87e, css: "#74b87e", pos: new THREE.Vector3(-4.5, 1.2, -9) },
+    mid:    { name: "Groq hosted",  tier: "mid",    cost: 0.0009, lat: 420,  hex: 0xd9a441, css: "#d9a441", pos: new THREE.Vector3(0, 1.2, -11) },
+    strong: { name: "Frontier API", tier: "strong", cost: 0.012,  lat: 1100, hex: 0xa58de0, css: "#a58de0", pos: new THREE.Vector3(4.5, 1.2, -9) }
+  };
+  const ACHIEVEMENTS = {
+    first10: { title: "Warm start",      body: "10 requests routed",                    css: "#5ccfd6" },
+    century: { title: "Century run",     body: "100 requests, all accounted for",       css: "#5ccfd6" },
+    threat:  { title: "Threat blocked",  body: "A policy violation was stopped at the gateway", css: "#e5534b" },
+    heal:    { title: "Self-healed",     body: "A failing model was bypassed automatically", css: "#d9a441" },
+    clean10: { title: "Clean run",       body: "10 routes in a row with no fallback",   css: "#74b87e" },
+    outage:  { title: "Stayed online",   body: "Rerouted through a cheap-model outage",  css: "#a58de0" }
+  };
+  const GW = new THREE.Vector3(0, 2.2, 0);
+  const FAIL_STEPS = [0, 0.2, 0.5];
+  const FAIL_LABEL = ["0%", "20%", "50%"];
+  const OUTAGE_MS = 8000;
+  const INTRO_MS = 2800;
+  const REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PARTICLE_CAP = REDUCE ? 60 : 300;
+
+  const state = { running: false, mode: "smart", failIdx: 0, timer: 0, outageUntil: 0, selected: null, outageEnded: true };
+  const stats = {
+    req: 0, ok: 0, fb: 0, blk: 0, cost: 0, baseline: 0, score: 0, streak: 0,
+    counts: { cheap: 0, mid: 0, strong: 0 },
+    perAgent: [0, 0, 0, 0, 0],
+    lat: [], recent: [], achieved: {}
+  };
+  const packets = [];
+  const particles = [];
+  const counters = {};
+
+  const $ = function (id) { return document.getElementById(id); };
+  const canvas = $("scene");
+  const stage = canvas.parentElement;
+  const outageBtn = $("outage");
+  const toggle = $("toggle");
+  const live = $("live");
+
+  // Renderer and scene
+  const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x0d1115, 1);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0d1115, 30, 62);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 120);
+  const CAM_HOME = 22;
+  let camYaw = 0.6, camPitch = 0.55, camDist = REDUCE ? CAM_HOME : 42;
+  let drag = null;
+
+  scene.add(new THREE.AmbientLight(0xa9b4c0, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 0.9);
+  key.position.set(6, 12, 8);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0x5ccfd6, 0.35);
+  rim.position.set(-8, 6, -6);
+  scene.add(rim);
+
+  // Floor: a plain grid, no colored wash
+  const grid = new THREE.GridHelper(40, 40, 0x222c35, 0x161e25);
+  grid.material.transparent = true;
+  grid.material.opacity = 0.9;
+  scene.add(grid);
+
+  // Ambient dust
+  const dustGeo = new THREE.BufferGeometry();
+  const DUST = 200;
+  const dustPos = new Float32Array(DUST * 3);
+  for (let i = 0; i < DUST; i++) {
+    const r = 3 + Math.random() * 16;
+    const a = Math.random() * Math.PI * 2;
+    dustPos[i * 3] = Math.cos(a) * r;
+    dustPos[i * 3 + 1] = 0.4 + Math.random() * 8;
+    dustPos[i * 3 + 2] = Math.sin(a) * r;
+  }
+  dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+    color: 0x9aa6b2, size: 0.05, transparent: true, opacity: 0.35, depthWrite: false
+  }));
+  scene.add(dust);
+
+  // Soft dot texture for sprite glows and packet heads
+  function makeGlowTexture() {
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const g = c.getContext("2d");
+    const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grd.addColorStop(0, "rgba(255,255,255,1)");
+    grd.addColorStop(0.35, "rgba(255,255,255,0.4)");
+    grd.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  }
+  const glowTex = makeGlowTexture();
+  function glow(hex, size, opacity) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, color: hex, transparent: true, opacity: opacity,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    s.scale.setScalar(size);
+    return s;
+  }
+
+  function makeLabel(text, css, size) {
+    const c = document.createElement("canvas");
+    c.width = 512; c.height = 96;
+    const g = c.getContext("2d");
+    g.font = "500 40px 'IBM Plex Sans', system-ui, sans-serif";
+    g.fillStyle = css;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(text, 256, 48);
+    const tex = new THREE.CanvasTexture(c);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+    const w = size || 3.2;
+    s.scale.set(w, w * 0.1875, 1);
+    return s;
+  }
+
+  // Gateway core: a solid cut crystal, a faint halo
+  const gwMesh = new THREE.Mesh(
+    new THREE.OctahedronGeometry(1.2, 0),
+    new THREE.MeshStandardMaterial({ color: 0x5ccfd6, emissive: 0x0b3a3e, metalness: 0.3, roughness: 0.35 })
+  );
+  gwMesh.position.copy(GW);
+  gwMesh.userData.pulse = 0;
+  scene.add(gwMesh);
+  const gwGlow = glow(0x5ccfd6, 5, 0.1);
+  gwGlow.position.copy(GW);
+  scene.add(gwGlow);
+  const halo = new THREE.Mesh(
+    new THREE.TorusGeometry(2.1, 0.02, 8, 96),
+    new THREE.MeshBasicMaterial({ color: 0x5ccfd6, transparent: true, opacity: 0.45 })
+  );
+  halo.rotation.x = Math.PI / 2;
+  halo.position.copy(GW);
+  scene.add(halo);
+  const gwLabel = makeLabel("Gateway", "#9aa6b2", 3.0);
+  gwLabel.position.set(GW.x, GW.y + 2.2, GW.z);
+  scene.add(gwLabel);
+
+  // Agents on a ring
+  const agentPos = [];
+  const agentObj = [];
+  AGENTS.forEach(function (a, i) {
+    const ang = (i / AGENTS.length) * Math.PI * 2 + Math.PI / 2;
+    const p = new THREE.Vector3(Math.cos(ang) * 6.5, 0.6, Math.sin(ang) * 6.5);
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(0.9, 1.1, 0.9),
+      new THREE.MeshStandardMaterial({ color: a.hex, emissive: a.hex, emissiveIntensity: 0.08, roughness: 0.6 })
+    );
+    mesh.position.copy(p);
+    mesh.userData = { kind: "agent", idx: i, heat: 0 };
+    scene.add(mesh);
+    const lbl = makeLabel(a.name, "#e7ebef", 2.8);
+    lbl.position.set(p.x, 2.3, p.z);
+    scene.add(lbl);
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(0.6, 0.66, 40),
+      new THREE.MeshBasicMaterial({ color: a.hex, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(p.x, 0.02, p.z);
+    scene.add(ring);
+    agentPos.push(p);
+    agentObj.push({ mesh: mesh, ring: ring });
+  });
+
+  // Models as crystals
+  const modelObj = {};
+  Object.keys(MODELS).forEach(function (k) {
+    const md = MODELS[k];
+    const mesh = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.9, 0),
+      new THREE.MeshStandardMaterial({ color: md.hex, emissive: md.hex, emissiveIntensity: 0.12, roughness: 0.4, metalness: 0.15 })
+    );
+    mesh.position.copy(md.pos);
+    mesh.userData = { kind: "model", key: k, heat: 0 };
+    scene.add(mesh);
+    const lbl = makeLabel(md.name + ", " + md.tier, "#e7ebef", 3.4);
+    lbl.position.set(md.pos.x, md.pos.y + 1.7, md.pos.z);
+    scene.add(lbl);
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(1.1, 1.16, 48),
+      new THREE.MeshBasicMaterial({ color: md.hex, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(md.pos.x, 0.02, md.pos.z);
+    scene.add(ring);
+    modelObj[k] = { mesh: mesh, ring: ring };
+  });
+
+  // Short-lived objects
+  function disposeObj(obj) {
+    scene.remove(obj);
+    if (obj.geometry) obj.geometry.dispose();
+    if (obj.material) obj.material.dispose();
+  }
+  function addParticle(obj, life, update) {
+    if (particles.length >= PARTICLE_CAP) { disposeObj(obj); return; }
+    scene.add(obj);
+    particles.push({ obj: obj, life: life, max: life, update: update });
+  }
+  function burst(pos, hex) {
+    const r = new THREE.Mesh(
+      new THREE.RingGeometry(0.3, 0.34, 40),
+      new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })
+    );
+    r.position.copy(pos);
+    addParticle(r, 0.7, function (t) {
+      r.scale.setScalar(1 + t * 4);
+      r.material.opacity = 0.9 * (1 - t);
+      r.quaternion.copy(camera.quaternion);
+    });
+  }
+
+  // Packets travel an arc with a short trail
+  function sendPacket(from, to, hex, onArrive) {
+    const mid = new THREE.Vector3().lerpVectors(from, to, 0.5);
+    mid.y += 2.2;
+    const curve = new THREE.CatmullRomCurve3([from.clone(), mid, to.clone()]);
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 14), new THREE.MeshBasicMaterial({ color: hex }));
+    m.add(glow(hex, 1.1, 0.6));
+    scene.add(m);
+    packets.push({ curve: curve, m: m, t: 0, speed: 0.85 + Math.random() * 0.3, hex: hex, emit: 0, onArrive: onArrive });
+  }
+
+  function runLegs(legs) {
+    let i = 0;
+    (function next() {
+      if (i >= legs.length) return;
+      const leg = legs[i++];
+      sendPacket(leg.from, leg.to, leg.hex, function () {
+        if (leg.pulse) gwMesh.userData.pulse = 1;
+        if (leg.hit) { modelObj[leg.hit].mesh.userData.heat = 1; burst(leg.to, MODELS[leg.hit].hex); }
+        if (leg.burst) burst(leg.to, leg.burst);
+        if (leg.blocked) { flashBlock(); burst(leg.to, 0xe5534b); return; }
+        next();
+      });
+    })();
+  }
+
+  function flashBlock() {
+    halo.material.color.setHex(0xe5534b);
+    setTimeout(function () { halo.material.color.setHex(0x5ccfd6); }, 500);
+  }
+
+  // Feedback
+  function log(html, cls) {
+    const ul = $("log");
+    const li = document.createElement("li");
+    li.className = cls || "";
+    li.innerHTML = html;
+    ul.insertBefore(li, ul.firstChild);
+    while (ul.children.length > 60) ul.removeChild(ul.lastChild);
+  }
+
+  function toast(title, body, css) {
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.style.setProperty("--c", css);
+    el.innerHTML = "<b></b><span></span>";
+    el.firstChild.textContent = title;
+    el.lastChild.textContent = body;
+    $("toasts").appendChild(el);
+    setTimeout(function () { el.classList.add("out"); }, 2800);
+    setTimeout(function () { el.remove(); }, 3400);
+  }
+
+  function unlock(id) {
+    if (stats.achieved[id]) return;
+    stats.achieved[id] = true;
+    const a = ACHIEVEMENTS[id];
+    toast(a.title, a.body, a.css);
+    log("Achievement: " + a.title, "t-info");
+    renderAchievements();
+  }
+
+  function checkAchievements() {
+    if (stats.req >= 10) unlock("first10");
+    if (stats.req >= 100) unlock("century");
+    if (stats.blk >= 1) unlock("threat");
+    if (stats.fb >= 1) unlock("heal");
+    if (stats.streak >= 10) unlock("clean10");
+  }
+
+  function renderAchievements() {
+    const box = $("ach");
+    box.innerHTML = "";
+    Object.keys(ACHIEVEMENTS).forEach(function (id) {
+      const a = ACHIEVEMENTS[id];
+      const on = !!stats.achieved[id];
+      const el = document.createElement("div");
+      el.className = "badge" + (on ? " on" : "");
+      el.style.setProperty("--c", a.css);
+      el.textContent = on ? a.title : "Locked";
+      box.appendChild(el);
+    });
+  }
+
+  function isOutage() { return performance.now() < state.outageUntil; }
+
+  function pickDifficulty() {
+    const r = Math.random();
+    if (r < 0.5) return "easy";
+    if (r < 0.8) return "medium";
+    return "hard";
+  }
+
+  function median(arr) {
+    if (!arr.length) return 0;
+    const s = arr.slice().sort(function (a, b) { return a - b; });
+    const mid = Math.floor(s.length / 2);
+    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  }
+
+  function multiplier() { return 1 + Math.min(stats.streak, 20) / 10; }
+
+  function spawnRequest() {
+    const ai = Math.floor(Math.random() * AGENTS.length);
+    const agent = AGENTS[ai];
+    const ap = agentPos[ai];
+    const diff = pickDifficulty();
+    const failRate = FAIL_STEPS[state.failIdx];
+    const now = performance.now();
+
+    let target;
+    if (state.mode === "strong") target = "strong";
+    else if (diff === "easy") target = isOutage() ? "mid" : "cheap";
+    else if (diff === "medium") target = "mid";
+    else target = "strong";
+
+    stats.req++;
+    stats.perAgent[ai]++;
+    stats.recent.push(now);
+    stats.baseline += MODELS.strong.cost;
+    agentObj[ai].mesh.userData.heat = 1;
+
+    if (Math.random() < 0.04) {
+      stats.blk++;
+      const pts = Math.round(25 * multiplier());
+      stats.score += pts;
+      stats.lat.push(35);
+      runLegs([
+        { from: ap, to: GW, hex: agent.hex, pulse: true },
+        { from: GW, to: ap, hex: 0xe5534b, blocked: true }
+      ]);
+      log(agent.name + " tool call blocked by policy at the gateway, +" + pts, "t-crit");
+      checkAchievements();
+      afterSpawn();
+      return;
+    }
+
+    const legs = [
+      { from: ap, to: GW, hex: agent.hex, pulse: true },
+      { from: GW, to: MODELS[target].pos, hex: MODELS[target].hex, hit: target }
+    ];
+    let latency = MODELS[target].lat * (0.75 + Math.random() * 0.5);
+    let finalModel = target;
+    let failed = false;
+
+    if (target !== "strong" && Math.random() < failRate) {
+      failed = true;
+      finalModel = "strong";
+      stats.fb++;
+      stats.cost += MODELS[target].cost;
+      latency += MODELS[target].lat * 0.8;
+      legs.push({ from: MODELS[target].pos, to: GW, hex: 0xe5534b, pulse: true });
+      legs.push({ from: GW, to: MODELS.strong.pos, hex: 0xd9a441, hit: "strong" });
+      latency += MODELS.strong.lat * (0.75 + Math.random() * 0.5);
+    }
+
+    legs.push({ from: MODELS[finalModel].pos, to: GW, hex: MODELS[finalModel].hex, pulse: true });
+    legs.push({ from: GW, to: ap, hex: 0x74b87e, burst: 0x74b87e });
+
+    const gained = Math.round((failed ? 15 : 10) * multiplier());
+    stats.cost += MODELS[finalModel].cost;
+    stats.counts[finalModel]++;
+    stats.ok++;
+    stats.score += gained;
+    stats.streak = failed ? 0 : stats.streak + 1;
+    stats.lat.push(Math.round(latency));
+    if (stats.lat.length > 300) stats.lat.shift();
+
+    const note = failed
+      ? " · " + MODELS[target].name + " failed, self-healed to " + MODELS.strong.name
+      : (target === "cheap" && isOutage() ? " · rerouted during outage" : "");
+    log(agent.name + ", " + diff + ", to " + MODELS[finalModel].name + ", " + Math.round(latency) + " ms, +" + gained + note,
+        failed ? "t-warn" : "t-ok");
+
+    runLegs(legs);
+    checkAchievements();
+    afterSpawn();
+  }
+
+  function afterSpawn() {
+    updateHud();
+    renderInspect();
+  }
+
+  function setCount(id, target, fmt) {
+    const c = counters[id] || (counters[id] = { cur: 0, target: 0, fmt: fmt });
+    c.target = target;
+    c.fmt = fmt;
+  }
+  function tickCounters(dt) {
+    for (const id in counters) {
+      const c = counters[id];
+      const d = c.target - c.cur;
+      c.cur = Math.abs(d) < 0.01 ? c.target : c.cur + d * Math.min(1, dt * 7);
+      $(id).textContent = c.fmt(c.cur);
+    }
+  }
+  const fmtInt = function (v) { return Math.round(v).toLocaleString("en-US"); };
+  const fmtMoney = function (v) { return "$" + v.toFixed(4); };
+
+  function updateHud() {
+    setCount("s-score", stats.score, fmtInt);
+    setCount("s-req", stats.req, fmtInt);
+    setCount("s-fb", stats.fb, fmtInt);
+    setCount("s-blk", stats.blk, fmtInt);
+    setCount("s-streak", stats.streak, fmtInt);
+    setCount("s-save", Math.max(0, stats.baseline - stats.cost), fmtMoney);
+    $("s-ok").textContent = stats.req ? Math.round((stats.ok / stats.req) * 100) + "%" : "—";
+    $("s-lat").textContent = stats.lat.length ? Math.round(median(stats.lat)) + " ms" : "—";
+    const total = stats.counts.cheap + stats.counts.mid + stats.counts.strong;
+    ["cheap", "mid", "strong"].forEach(function (k) {
+      const pct = total ? Math.round((stats.counts[k] / total) * 100) : 0;
+      $("p-" + k).textContent = pct + "%";
+      $("b-" + k).style.width = pct + "%";
+    });
+  }
+
+  function renderInspect() {
+    const box = $("inspect");
+    const s = state.selected;
+    if (!s) {
+      box.innerHTML = '<span class="sub">Click an agent or model in the arena.</span>';
+      return;
+    }
+    if (s.kind === "agent") {
+      const a = AGENTS[s.idx];
+      box.innerHTML =
+        "<b style='color:" + a.css + "'>" + a.name + "</b>" +
+        "<div class='sub' style='margin-top:8px'>Agent · requests issued <span class='mono'>" + stats.perAgent[s.idx] + "</span></div>";
+      return;
+    }
+    const m = MODELS[s.key];
+    const offline = s.key === "cheap" && isOutage();
+    const served = stats.counts[s.key];
+    const share = stats.req ? Math.round((served / stats.req) * 100) : 0;
+    box.innerHTML =
+      "<b style='color:" + m.css + "'>" + m.name + "</b>" +
+      "<span class='tag " + (offline ? "crit" : "ok") + "'>" + (offline ? "offline" : "online") + "</span>" +
+      "<div class='sub' style='margin-top:8px'>Tier " + m.tier + " · served <span class='mono'>" + served + "</span> · share <span class='mono'>" + share + "%</span></div>" +
+      "<div class='sub'>Nominal latency <span class='mono'>" + m.lat + " ms</span> · price per request <span class='mono'>$" + m.cost + "</span>, simulated</div>";
+  }
+
+  // Controls
+  function setRunning(on) {
+    state.running = on;
+    toggle.textContent = on ? "Pause traffic" : "Start traffic";
+    toggle.classList.toggle("primary", !on);
+    live.className = "status" + (on ? " live" : "");
+    live.querySelector("span").textContent = on ? "Live" : "Paused";
+  }
+  toggle.addEventListener("click", function () { setRunning(!state.running); });
+  $("spawn").addEventListener("click", spawnRequest);
+
+  const modeBtn = $("mode");
+  modeBtn.addEventListener("click", function () {
+    state.mode = state.mode === "smart" ? "strong" : "smart";
+    modeBtn.textContent = "Routing: " + state.mode;
+    log("Routing switched to " + state.mode, "t-info");
+  });
+
+  const failBtn = $("fail");
+  failBtn.addEventListener("click", function () {
+    state.failIdx = (state.failIdx + 1) % FAIL_STEPS.length;
+    failBtn.textContent = "Cheap failure rate: " + FAIL_LABEL[state.failIdx];
+  });
+
+  outageBtn.addEventListener("click", function () {
+    if (isOutage()) return;
+    state.outageUntil = performance.now() + OUTAGE_MS;
+    state.outageEnded = false;
+    log("Cheap model outage started. Easy requests reroute to the hosted model.", "t-crit");
+    renderInspect();
+  });
+
+  const copyBtn = $("copy");
+  function snapshot() {
+    const saved = Math.max(0, stats.baseline - stats.cost);
+    const pct = stats.baseline ? Math.round((saved / stats.baseline) * 100) : 0;
+    const success = stats.req ? Math.round((stats.ok / stats.req) * 100) : 0;
+    return "AgentGuard Ops Arena: " + stats.req + " requests, " + success + "% success, " +
+      pct + "% cheaper than always-strong, " + stats.blk + " threats blocked, guard score " + stats.score;
+  }
+  copyBtn.addEventListener("click", function () {
+    const done = function (ok) {
+      copyBtn.textContent = ok ? "Copied" : "Copy failed";
+      setTimeout(function () { copyBtn.textContent = "Copy snapshot"; }, 1600);
+    };
+    try {
+      navigator.clipboard.writeText(snapshot()).then(function () { done(true); }, function () { done(false); });
+    } catch (e) { done(false); }
+  });
+
+  window.addEventListener("keydown", function (e) {
+    if (e.target && e.target.closest && e.target.closest("button")) return;
+    if (e.code === "Space") { e.preventDefault(); setRunning(!state.running); }
+    if (e.key === "s" || e.key === "S") spawnRequest();
+  });
+
+  // Camera
+  function updateCam() {
+    camera.position.set(
+      Math.cos(camPitch) * Math.sin(camYaw) * camDist,
+      Math.sin(camPitch) * camDist + 1,
+      Math.cos(camPitch) * Math.cos(camYaw) * camDist
+    );
+    camera.lookAt(0, 1.2, -1);
+  }
+  function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+
+  // Pointer
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  const pickables = agentObj.map(function (o) { return o.mesh; })
+    .concat([modelObj.cheap.mesh, modelObj.mid.mesh, modelObj.strong.mesh]);
+  let pressStart = null;
+
+  function pick(e) {
+    const r = canvas.getBoundingClientRect();
+    ndc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObjects(pickables, false);
+    return hits.length ? hits[0].object.userData : null;
+  }
+
+  canvas.addEventListener("pointerdown", function (e) {
+    drag = { x: e.clientX, y: e.clientY };
+    pressStart = { x: e.clientX, y: e.clientY };
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!drag) {
+      canvas.style.cursor = pick(e) ? "pointer" : "";
+      return;
+    }
+    camYaw -= (e.clientX - drag.x) * 0.006;
+    camPitch = Math.min(1.3, Math.max(0.15, camPitch + (e.clientY - drag.y) * 0.004));
+    drag = { x: e.clientX, y: e.clientY };
+  });
+  canvas.addEventListener("pointerup", function (e) {
+    if (pressStart && Math.hypot(e.clientX - pressStart.x, e.clientY - pressStart.y) < 6) {
+      const hit = pick(e);
+      if (hit) { state.selected = hit; renderInspect(); }
+    }
+    drag = null;
+    pressStart = null;
+  });
+  canvas.addEventListener("pointercancel", function () { drag = null; pressStart = null; });
+  canvas.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    camDist = Math.min(34, Math.max(12, camDist + e.deltaY * 0.01));
+  }, { passive: false });
+
+  // Sizing
+  const spark = $("spark");
+  function resize() {
+    const w = stage.clientWidth;
+    const h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    spark.width = spark.clientWidth * dpr;
+    spark.height = spark.clientHeight * dpr;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Throughput trace: flat area in a low alpha of the accent, one line
+  function drawSpark(now) {
+    const ctx = spark.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const w = spark.clientWidth, h = spark.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    const B = 40;
+    stats.recent = stats.recent.filter(function (t) { return now - t < B * 1000; });
+    const buckets = new Array(B).fill(0);
+    stats.recent.forEach(function (t) {
+      const idx = B - 1 - Math.floor((now - t) / 1000);
+      if (idx >= 0 && idx < B) buckets[idx]++;
+    });
+    const max = Math.max(2, Math.max.apply(null, buckets));
+
+    ctx.strokeStyle = "rgba(231,235,239,0.08)";
+    ctx.lineWidth = 1;
+    for (let g = 1; g < 4; g++) {
+      const y = Math.round((h * g) / 4) + 0.5;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+    const pts = buckets.map(function (v, i) {
+      return [(i / (B - 1)) * w, h - 6 - (v / max) * (h - 16)];
+    });
+    ctx.beginPath();
+    pts.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+    ctx.fillStyle = "rgba(92,207,214,0.12)";
+    ctx.fill();
+    ctx.beginPath();
+    pts.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
+    ctx.strokeStyle = "#5ccfd6";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    const recentCount = stats.recent.filter(function (t) { return now - t < 5000; }).length;
+    $("s-rps").textContent = (recentCount / 5).toFixed(1);
+  }
+
+  // Main loop
+  let last = performance.now();
+  const introStart = last;
+  let introDone = REDUCE;
+  let sparkTimer = 0;
+  let outageShown = false;
+  if (REDUCE) $("intro").classList.add("gone");
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+
+    if (!introDone) {
+      const ip = Math.min(1, (now - introStart) / INTRO_MS);
+      camDist = 42 + (CAM_HOME - 42) * easeOutCubic(ip);
+      if (ip >= 1) {
+        introDone = true;
+        $("intro").classList.add("gone");
+        setRunning(true);
+        log("Traffic started. Click a node to inspect it.", "t-info");
+      }
+    }
+
+    for (let i = packets.length - 1; i >= 0; i--) {
+      const p = packets[i];
+      p.t += dt * p.speed;
+      if (p.t >= 1) {
+        scene.remove(p.m);
+        p.m.children.forEach(function (c) { if (c.material) c.material.dispose(); });
+        packets.splice(i, 1);
+        if (p.onArrive) p.onArrive();
+      } else {
+        const pos = p.curve.getPoint(p.t);
+        p.m.position.copy(pos);
+        p.emit -= dt;
+        if (p.emit <= 0 && !REDUCE) {
+          p.emit = 0.04;
+          const tr = glow(p.hex, 0.6, 0.45);
+          tr.position.copy(pos);
+          addParticle(tr, 0.4, function (k) {
+            tr.material.opacity = 0.45 * (1 - k);
+            tr.scale.setScalar(0.6 * (1 - k * 0.5));
+          });
+        }
+      }
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const q = particles[i];
+      q.life -= dt;
+      if (q.life <= 0) {
+        disposeObj(q.obj);
+        particles.splice(i, 1);
+      } else {
+        q.update(1 - q.life / q.max);
+      }
+    }
+
+    gwMesh.userData.pulse = Math.max(0, gwMesh.userData.pulse - dt * 3);
+    const pulse = gwMesh.userData.pulse;
+    gwMesh.scale.setScalar(1 + pulse * 0.12);
+    gwMesh.rotation.y += dt * 0.35;
+    gwGlow.material.opacity = 0.1 + pulse * 0.15;
+    halo.rotation.z += dt * 0.15;
+
+    agentObj.forEach(function (o, i) {
+      const m = o.mesh;
+      const heat = Math.max(0, m.userData.heat - dt * 1.6);
+      m.userData.heat = heat;
+      m.material.emissiveIntensity = 0.08 + heat * 0.5;
+      o.ring.material.opacity = 0.25 + heat * 0.5;
+      if (!REDUCE) m.position.y = 0.6 + Math.sin(now * 0.0015 + i) * 0.06;
+    });
+
+    const outage = isOutage();
+    Object.keys(modelObj).forEach(function (k) {
+      const o = modelObj[k];
+      const m = o.mesh;
+      const dim = k === "cheap" && outage;
+      const heat = Math.max(0, m.userData.heat - dt * 1.4);
+      m.userData.heat = heat;
+      m.material.emissiveIntensity = (dim ? 0.02 : 0.12) + heat * 0.6;
+      m.material.opacity = dim ? 0.35 : 1;
+      m.material.transparent = dim;
+      o.ring.material.opacity = dim ? 0.1 : 0.35;
+      if (!REDUCE) m.rotation.y += dt * (dim ? 0 : 0.25);
+    });
+
+    $("outage-banner").style.display = outage ? "block" : "none";
+    if (outage !== outageShown) {
+      outageShown = outage;
+      outageBtn.disabled = outage;
+      outageBtn.textContent = outage ? "Outage in progress" : "Simulate cheap outage";
+      if (!outage && !state.outageEnded) {
+        state.outageEnded = true;
+        unlock("outage");
+        log("Cheap model recovered. Routing restored.", "t-ok");
+      }
+      renderInspect();
+    }
+
+    tickCounters(dt);
+
+    if (state.running) {
+      state.timer -= dt;
+      if (state.timer <= 0) {
+        spawnRequest();
+        state.timer = 0.7 + Math.random() * 0.6;
+      }
+    }
+
+    dust.rotation.y += dt * 0.015;
+    if (!drag && !REDUCE && introDone) camYaw += dt * 0.04;
+    updateCam();
+    renderer.render(scene, camera);
+
+    sparkTimer -= dt;
+    if (sparkTimer <= 0) {
+      drawSpark(now);
+      sparkTimer = 0.25;
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  updateCam();
+  updateHud();
+  renderInspect();
+  renderAchievements();
+  setRunning(false);
+  drawSpark(performance.now());
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<noscript>This arena needs JavaScript and WebGL to run.</noscript>
+
+
+<script src="/admin-session.js"></script>

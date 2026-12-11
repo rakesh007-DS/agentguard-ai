@@ -90,3 +90,14 @@ from backend.app.security.rate_limit import RateLimitMiddleware
 
 app.add_middleware(RateLimitMiddleware)
 app.add_middleware(AuthenticationMiddleware)
+
+
+# Administrator session authentication
+from backend.app.api.auth import router as auth_router
+
+app.include_router(auth_router)
+
+
+from backend.app.security.csrf import CSRFProtectionMiddleware
+
+app.add_middleware(CSRFProtectionMiddleware)
