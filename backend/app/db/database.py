@@ -55,6 +55,12 @@ def init_db():
                 ADD COLUMN estimated_cost_usd REAL
             """)
 
+        if "cache_hit" not in columns:
+            connection.execute("""
+                ALTER TABLE requests
+                ADD COLUMN cache_hit INTEGER NOT NULL DEFAULT 0
+            """)
+
         connection.commit()
 
     finally:
@@ -65,7 +71,7 @@ def log_request(result, decision, status="success"):
     usage = result.get("usage") or {}
     request_id = str(uuid4())
 
-    cost = estimate_cost(
+    cost = 0.0 if result.get("cache_hit") else estimate_cost(
         result.get("provider"),
         result.get("model"),
         usage.get("prompt_tokens"),
@@ -80,9 +86,9 @@ def log_request(result, decision, status="success"):
                 id, timestamp, provider, model,
                 complexity, input_tokens, output_tokens,
                 total_tokens, latency_ms, fallback_used,
-                retry_count, status, estimated_cost_usd
+                retry_count, status, estimated_cost_usd, cache_hit
             ) VALUES (
-                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
             )
         """, (
             request_id,
@@ -98,7 +104,8 @@ def log_request(result, decision, status="success"):
                 if "fallback_used" in result else None,
             result.get("retry_count"),
             status,
-            cost
+            cost,
+            int(result.get("cache_hit", False))
         ))
 
         connection.commit()

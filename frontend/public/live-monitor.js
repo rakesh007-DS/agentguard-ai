@@ -99,6 +99,9 @@
             ? "N/A"
             : s.average_latency_ms + " ms"),
         metric("Total tokens", s.total_tokens),
+        metric("Cache hits", s.cache_hits ?? 0),
+        metric("Cache hit rate",
+          (s.cache_hit_rate ?? 0) + "%"),
         metric("Fallback requests", s.fallback_requests),
         metric("Security events (recent)", security.count),
         metric("Approval records (recent)", approvals.count),

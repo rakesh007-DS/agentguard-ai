@@ -8,6 +8,7 @@ def get_analytics():
         summary = dict(connection.execute("""
             SELECT
                 COUNT(*) AS total_requests,
+                COALESCE(SUM(cache_hit), 0) AS cache_hits,
                 SUM(estimated_cost_usd)
                     AS estimated_cost_usd,
                 COUNT(estimated_cost_usd)
@@ -28,6 +29,11 @@ def get_analytics():
         """).fetchone())
 
         total = summary["total_requests"]
+
+        summary["cache_hit_rate"] = (
+            round(summary["cache_hits"] / total * 100, 2)
+            if total else 0
+        )
 
         summary["success_rate"] = (
             round(

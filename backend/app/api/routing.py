@@ -1,4 +1,5 @@
 from time import perf_counter
+from backend.app.services.cache import response_cache
 import logging
 import sqlite3
 
@@ -36,6 +37,46 @@ async def automatic_chat(request: AutoChatRequest):
     start = perf_counter()
     decision = route_prompt(request.prompt)
 
+    messages = [
+        {"role": "user", "content": request.prompt}
+    ]
+
+    key = response_cache.make_key(
+        decision["provider"],
+        decision["model"],
+        messages
+    )
+
+    cached = response_cache.get(key)
+
+    if cached is not None:
+        latency = round((perf_counter() - start) * 1000, 2)
+
+        result = {
+            **cached,
+            "cache_hit": True,
+            "usage": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+            },
+            "latency_ms": latency,
+            "total_latency_ms": latency,
+            "fallback_used": False,
+            "retry_count": 0,
+            "attempts": []
+        }
+
+        request_id = await record_request(
+            result, decision, "success"
+        )
+
+        return {
+            **result,
+            "request_id": request_id,
+            "routing": decision
+        }
+
     try:
         result = await execute_with_fallback(
             providers=get_providers(),
@@ -63,6 +104,19 @@ async def automatic_chat(request: AutoChatRequest):
             status_code=502,
             detail=str(error)
         ) from None
+
+    result["cache_hit"] = False
+
+    if (
+        not result.get("fallback_used")
+        and result.get("provider") == decision["provider"]
+        and result.get("model") == decision["model"]
+    ):
+        response_cache.set(key, {
+            "content": result["content"],
+            "provider": result["provider"],
+            "model": result["model"]
+        })
 
     request_id = await record_request(
         result, decision, "success"
