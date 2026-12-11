@@ -48,7 +48,10 @@ async def collect_labels(split, limit, delay):
             if groups[family]:
                 balanced.append(groups[family].pop(0))
 
-    pending = balanced
+    pending = sorted(
+        balanced,
+        key=lambda q: q["difficulty"] != "hard"
+    )
 
     if limit is not None:
         pending = pending[:limit]
