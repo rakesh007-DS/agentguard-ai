@@ -87,7 +87,9 @@ class LLMProvider:
 
         if not isinstance(content, str) or not content.strip():
             raise ProviderError(
-                f"{self.name}: empty response"
+                f"{self.name}: empty response "
+                f"(finish_reason={data['choices'][0].get('finish_reason')}, "
+                f"completion_tokens={data.get('usage', {}).get('completion_tokens')})"
             )
 
         return {

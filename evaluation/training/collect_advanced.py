@@ -29,7 +29,12 @@ async def main():
         q for q in questions
         if q["id"].startswith("ADV")
         and q["id"] not in existing
-    ][:10]
+    ]
+
+    pending = sorted(
+        pending,
+        key=lambda q: q["family"] != "advanced_recurrence"
+    )[:10]
 
     providers = get_providers()
 
@@ -41,6 +46,11 @@ async def main():
 
         if result["status"] != "success":
             print("Provider failure:", result.get("error"))
+            if "empty response" in str(result.get("error")):
+                print("Skipping unanswered question.")
+                await asyncio.sleep(10)
+                continue
+
             print("Stopping collection.")
             break
 

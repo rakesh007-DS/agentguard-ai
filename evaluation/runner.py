@@ -70,7 +70,7 @@ async def evaluate_question(question, strategy, providers):
                     "content": question["prompt"]
                 }
             ],
-            max_tokens=2048
+            max_tokens=8192
         )
 
         predicted = response["content"]
