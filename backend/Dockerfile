@@ -6,6 +6,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+
 COPY backend/requirements.txt /app/requirements.txt
 
 RUN pip install --no-cache-dir -r requirements.txt
@@ -18,7 +20,7 @@ COPY backend /app/backend
 COPY evaluation /app/evaluation
 COPY pytest.ini /app/pytest.ini
 
-RUN python -m evaluation.training.train_difficulty
+RUN python -m evaluation.training.train_xgboost
 
 RUN mkdir -p /app/data \
     && chown -R agentguard:agentguard /app

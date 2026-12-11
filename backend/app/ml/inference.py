@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 MODEL_PATH = (
     Path(__file__).resolve().parents[3]
     / "models"
-    / "difficulty_classifier.joblib"
+    / "xgboost_candidate.joblib"
 )
 
 
@@ -20,21 +20,25 @@ def load_model():
 
 def predict_difficulty(prompt: str) -> dict:
     try:
-        model = load_model()
+        artifact = load_model()
+
+        model = artifact["model"]
+        encoder = artifact["encoder"]
 
         probabilities = model.predict_proba([prompt])[0]
 
+        labels = encoder.inverse_transform(model.classes_)
+
         scores = {
             str(label): round(float(probability), 4)
-            for label, probability in zip(
-                model.classes_, probabilities
-            )
+            for label, probability in zip(labels, probabilities)
         }
 
         difficulty = max(scores, key=scores.get)
 
         return {
             "available": True,
+            "algorithm": "XGBoost",
             "mode": "shadow",
             "difficulty": difficulty,
             "confidence": scores[difficulty],
