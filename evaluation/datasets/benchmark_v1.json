@@ -1,0 +1,75 @@
+[
+  {
+    "id": "Q001",
+    "category": "general",
+    "difficulty": "easy",
+    "prompt": "What is the capital of France?",
+    "expected_answer": "Paris"
+  },
+  {
+    "id": "Q002",
+    "category": "math",
+    "difficulty": "easy",
+    "prompt": "Calculate 25 multiplied by 4.",
+    "expected_answer": "100"
+  },
+  {
+    "id": "Q003",
+    "category": "programming",
+    "difficulty": "easy",
+    "prompt": "What Python keyword defines a function?",
+    "expected_answer": "def"
+  },
+  {
+    "id": "Q004",
+    "category": "math",
+    "difficulty": "medium",
+    "prompt": "Calculate 125 multiplied by 48.",
+    "expected_answer": "6000"
+  },
+  {
+    "id": "Q005",
+    "category": "reasoning",
+    "difficulty": "medium",
+    "prompt": "A shop has 120 items and sells 25 percent. How many remain?",
+    "expected_answer": "90"
+  },
+  {
+    "id": "Q006",
+    "category": "programming",
+    "difficulty": "medium",
+    "prompt": "What is the output of Python len(set([1, 1, 2, 3]))?",
+    "expected_answer": "3"
+  },
+  {
+    "id": "Q007",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "Three machines make three products in three minutes. How many minutes do nine machines need to make nine products?",
+    "expected_answer": "3",
+    "unit": "minutes"
+  },
+  {
+    "id": "Q008",
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "Solve for x: 3(x - 2) + 2(x + 4) = 27.",
+    "expected_answer": "5",
+    "variable": "x"
+  },
+  {
+    "id": "Q009",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "What is the time complexity of binary search on a sorted array? Use Big O notation.",
+    "expected_answer": "O(log n)"
+  },
+  {
+    "id": "Q010",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "A price increases by 20 percent and then decreases by 20 percent. If the original price was 100 euros, what is the final price in euros?",
+    "expected_answer": "96",
+    "unit": "euros"
+  }
+]

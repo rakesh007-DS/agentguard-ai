@@ -1,0 +1,826 @@
+[
+  {
+    "id":"ML0001",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Capital of France?",
+    "expected_answer":"Paris",
+    "family":"facts_0"
+  },
+  {
+    "id":"ML0002",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Capital of Japan?",
+    "expected_answer":"Tokyo",
+    "family":"facts_0"
+  },
+  {
+    "id":"ML0003",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Capital of Italy?",
+    "expected_answer":"Rome",
+    "family":"facts_0"
+  },
+  {
+    "id":"ML0004",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Capital of Germany?",
+    "expected_answer":"Berlin",
+    "family":"facts_0"
+  },
+  {
+    "id":"ML0005",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Capital of Spain?",
+    "expected_answer":"Madrid",
+    "family":"facts_0"
+  },
+  {
+    "id":"ML0006",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Capital of Canada?",
+    "expected_answer":"Ottawa",
+    "family":"facts_1"
+  },
+  {
+    "id":"ML0007",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Capital of India?",
+    "expected_answer":"New Delhi",
+    "family":"facts_1"
+  },
+  {
+    "id":"ML0008",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Capital of Australia?",
+    "expected_answer":"Canberra",
+    "family":"facts_1"
+  },
+  {
+    "id":"ML0009",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Capital of Portugal?",
+    "expected_answer":"Lisbon",
+    "family":"facts_1"
+  },
+  {
+    "id":"ML0010",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Capital of Greece?",
+    "expected_answer":"Athens",
+    "family":"facts_1"
+  },
+  {
+    "id":"ML0011",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Chemical symbol for oxygen?",
+    "expected_answer":"O",
+    "family":"facts_2"
+  },
+  {
+    "id":"ML0012",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Chemical symbol for hydrogen?",
+    "expected_answer":"H",
+    "family":"facts_2"
+  },
+  {
+    "id":"ML0013",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Chemical symbol for gold?",
+    "expected_answer":"Au",
+    "family":"facts_2"
+  },
+  {
+    "id":"ML0014",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Chemical symbol for silver?",
+    "expected_answer":"Ag",
+    "family":"facts_2"
+  },
+  {
+    "id":"ML0015",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Chemical symbol for iron?",
+    "expected_answer":"Fe",
+    "family":"facts_2"
+  },
+  {
+    "id":"ML0021",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Largest planet in the solar system?",
+    "expected_answer":"Jupiter",
+    "family":"facts_4"
+  },
+  {
+    "id":"ML0022",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Closest planet to the Sun?",
+    "expected_answer":"Mercury",
+    "family":"facts_4"
+  },
+  {
+    "id":"ML0023",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Planet known as the Red Planet?",
+    "expected_answer":"Mars",
+    "family":"facts_4"
+  },
+  {
+    "id":"ML0024",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Natural satellite of Earth?",
+    "expected_answer":"Moon",
+    "family":"facts_4"
+  },
+  {
+    "id":"ML0025",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of planets in the solar system?",
+    "expected_answer":"8",
+    "family":"facts_4"
+  },
+  {
+    "id":"ML0031",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of bits in a byte?",
+    "expected_answer":"8",
+    "family":"facts_6"
+  },
+  {
+    "id":"ML0032",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of seconds in one minute?",
+    "expected_answer":"60",
+    "family":"facts_6"
+  },
+  {
+    "id":"ML0033",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of minutes in one hour?",
+    "expected_answer":"60",
+    "family":"facts_6"
+  },
+  {
+    "id":"ML0034",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of hours in one day?",
+    "expected_answer":"24",
+    "family":"facts_6"
+  },
+  {
+    "id":"ML0035",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of days in a leap year?",
+    "expected_answer":"366",
+    "family":"facts_6"
+  },
+  {
+    "id":"ML0041",
+    "category":"math",
+    "difficulty":"easy",
+    "prompt":"Calculate 93 multiplied by 26.",
+    "expected_answer":"2418",
+    "family":"multiplication"
+  },
+  {
+    "id":"ML0042",
+    "category":"math",
+    "difficulty":"medium",
+    "prompt":"Solve 6x + 8 = 20. Return x only.",
+    "expected_answer":"2",
+    "family":"linear_equation"
+  },
+  {
+    "id":"ML0045",
+    "category":"math",
+    "difficulty":"easy",
+    "prompt":"Calculate 23 multiplied by 87.",
+    "expected_answer":"2001",
+    "family":"multiplication"
+  },
+  {
+    "id":"ML0046",
+    "category":"math",
+    "difficulty":"medium",
+    "prompt":"Solve 2x + 1 = 31. Return x only.",
+    "expected_answer":"15",
+    "family":"linear_equation"
+  },
+  {
+    "id":"ML0049",
+    "category":"math",
+    "difficulty":"easy",
+    "prompt":"Calculate 89 multiplied by 15.",
+    "expected_answer":"1335",
+    "family":"multiplication"
+  },
+  {
+    "id":"ML0050",
+    "category":"math",
+    "difficulty":"medium",
+    "prompt":"Solve 5x + 23 = 118. Return x only.",
+    "expected_answer":"19",
+    "family":"linear_equation"
+  },
+  {
+    "id":"ML0053",
+    "category":"math",
+    "difficulty":"easy",
+    "prompt":"Calculate 69 multiplied by 87.",
+    "expected_answer":"6003",
+    "family":"multiplication"
+  },
+  {
+    "id":"ML0054",
+    "category":"math",
+    "difficulty":"medium",
+    "prompt":"Solve 2x + 25 = 45. Return x only.",
+    "expected_answer":"10",
+    "family":"linear_equation"
+  },
+  {
+    "id":"ML0057",
+    "category":"math",
+    "difficulty":"easy",
+    "prompt":"Calculate 47 multiplied by 31.",
+    "expected_answer":"1457",
+    "family":"multiplication"
+  },
+  {
+    "id":"ML0058",
+    "category":"math",
+    "difficulty":"medium",
+    "prompt":"Solve 7x + 4 = 60. Return x only.",
+    "expected_answer":"8",
+    "family":"linear_equation"
+  },
+  {
+    "id":"ML0061",
+    "category":"math",
+    "difficulty":"easy",
+    "prompt":"Calculate 56 multiplied by 89.",
+    "expected_answer":"4984",
+    "family":"multiplication"
+  },
+  {
+    "id":"ML0062",
+    "category":"math",
+    "difficulty":"medium",
+    "prompt":"Solve 2x + 24 = 44. Return x only.",
+    "expected_answer":"10",
+    "family":"linear_equation"
+  },
+  {
+    "id":"ML0065",
+    "category":"math",
+    "difficulty":"easy",
+    "prompt":"Calculate 22 multiplied by 82.",
+    "expected_answer":"1804",
+    "family":"multiplication"
+  },
+  {
+    "id":"ML0066",
+    "category":"math",
+    "difficulty":"medium",
+    "prompt":"Solve 12x + 20 = 152. Return x only.",
+    "expected_answer":"11",
+    "family":"linear_equation"
+  },
+  {
+    "id":"ML0069",
+    "category":"math",
+    "difficulty":"easy",
+    "prompt":"Calculate 17 multiplied by 96.",
+    "expected_answer":"1632",
+    "family":"multiplication"
+  },
+  {
+    "id":"ML0070",
+    "category":"math",
+    "difficulty":"medium",
+    "prompt":"Solve 6x + 3 = 57. Return x only.",
+    "expected_answer":"9",
+    "family":"linear_equation"
+  },
+  {
+    "id":"ML0073",
+    "category":"math",
+    "difficulty":"easy",
+    "prompt":"Calculate 47 multiplied by 70.",
+    "expected_answer":"3290",
+    "family":"multiplication"
+  },
+  {
+    "id":"ML0074",
+    "category":"math",
+    "difficulty":"medium",
+    "prompt":"Solve 7x + 6 = 160. Return x only.",
+    "expected_answer":"22",
+    "family":"linear_equation"
+  },
+  {
+    "id":"ML0077",
+    "category":"math",
+    "difficulty":"easy",
+    "prompt":"Calculate 99 multiplied by 94.",
+    "expected_answer":"9306",
+    "family":"multiplication"
+  },
+  {
+    "id":"ML0078",
+    "category":"math",
+    "difficulty":"medium",
+    "prompt":"Solve 11x + 21 = 65. Return x only.",
+    "expected_answer":"4",
+    "family":"linear_equation"
+  },
+  {
+    "id":"ML0081",
+    "category":"programming",
+    "difficulty":"easy",
+    "prompt":"What is the output of Python len(range(19))?",
+    "expected_answer":"19",
+    "family":"python_range"
+  },
+  {
+    "id":"ML0082",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(range(19))?",
+    "expected_answer":"171",
+    "family":"python_sum"
+  },
+  {
+    "id":"ML0084",
+    "category":"programming",
+    "difficulty":"hard",
+    "prompt":"What integer does this Python expression return? sum(i*j for i in range(19) for j in range(i) if (i+j)%3 == 0)",
+    "expected_answer":"4482",
+    "family":"python_nested_loop"
+  },
+  {
+    "id":"ML0085",
+    "category":"programming",
+    "difficulty":"easy",
+    "prompt":"What is the output of Python len(range(17))?",
+    "expected_answer":"17",
+    "family":"python_range"
+  },
+  {
+    "id":"ML0086",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(range(17))?",
+    "expected_answer":"136",
+    "family":"python_sum"
+  },
+  {
+    "id":"ML0088",
+    "category":"programming",
+    "difficulty":"hard",
+    "prompt":"What integer does this Python expression return? sum(i*j for i in range(17) for j in range(i) if (i+j)%3 == 0)",
+    "expected_answer":"2805",
+    "family":"python_nested_loop"
+  },
+  {
+    "id":"ML0089",
+    "category":"programming",
+    "difficulty":"easy",
+    "prompt":"What is the output of Python len(range(13))?",
+    "expected_answer":"13",
+    "family":"python_range"
+  },
+  {
+    "id":"ML0090",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(range(13))?",
+    "expected_answer":"78",
+    "family":"python_sum"
+  },
+  {
+    "id":"ML0092",
+    "category":"programming",
+    "difficulty":"hard",
+    "prompt":"What integer does this Python expression return? sum(i*j for i in range(13) for j in range(i) if (i+j)%3 == 0)",
+    "expected_answer":"887",
+    "family":"python_nested_loop"
+  },
+  {
+    "id":"ML0093",
+    "category":"programming",
+    "difficulty":"easy",
+    "prompt":"What is the output of Python len(range(25))?",
+    "expected_answer":"25",
+    "family":"python_range"
+  },
+  {
+    "id":"ML0094",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(range(25))?",
+    "expected_answer":"300",
+    "family":"python_sum"
+  },
+  {
+    "id":"ML0096",
+    "category":"programming",
+    "difficulty":"hard",
+    "prompt":"What integer does this Python expression return? sum(i*j for i in range(25) for j in range(i) if (i+j)%3 == 0)",
+    "expected_answer":"14114",
+    "family":"python_nested_loop"
+  },
+  {
+    "id":"ML0097",
+    "category":"programming",
+    "difficulty":"easy",
+    "prompt":"What is the output of Python len(range(22))?",
+    "expected_answer":"22",
+    "family":"python_range"
+  },
+  {
+    "id":"ML0098",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(range(22))?",
+    "expected_answer":"231",
+    "family":"python_sum"
+  },
+  {
+    "id":"ML0100",
+    "category":"programming",
+    "difficulty":"hard",
+    "prompt":"What integer does this Python expression return? sum(i*j for i in range(22) for j in range(i) if (i+j)%3 == 0)",
+    "expected_answer":"8288",
+    "family":"python_nested_loop"
+  },
+  {
+    "id":"ML0101",
+    "category":"programming",
+    "difficulty":"easy",
+    "prompt":"What is the output of Python len(range(12))?",
+    "expected_answer":"12",
+    "family":"python_range"
+  },
+  {
+    "id":"ML0102",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(range(12))?",
+    "expected_answer":"66",
+    "family":"python_sum"
+  },
+  {
+    "id":"ML0104",
+    "category":"programming",
+    "difficulty":"hard",
+    "prompt":"What integer does this Python expression return? sum(i*j for i in range(12) for j in range(i) if (i+j)%3 == 0)",
+    "expected_answer":"671",
+    "family":"python_nested_loop"
+  },
+  {
+    "id":"ML0105",
+    "category":"programming",
+    "difficulty":"easy",
+    "prompt":"What is the output of Python len(range(15))?",
+    "expected_answer":"15",
+    "family":"python_range"
+  },
+  {
+    "id":"ML0106",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(range(15))?",
+    "expected_answer":"105",
+    "family":"python_sum"
+  },
+  {
+    "id":"ML0108",
+    "category":"programming",
+    "difficulty":"hard",
+    "prompt":"What integer does this Python expression return? sum(i*j for i in range(15) for j in range(i) if (i+j)%3 == 0)",
+    "expected_answer":"1715",
+    "family":"python_nested_loop"
+  },
+  {
+    "id":"ML0109",
+    "category":"programming",
+    "difficulty":"easy",
+    "prompt":"What is the output of Python len(range(6))?",
+    "expected_answer":"6",
+    "family":"python_range"
+  },
+  {
+    "id":"ML0110",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(range(6))?",
+    "expected_answer":"15",
+    "family":"python_sum"
+  },
+  {
+    "id":"ML0112",
+    "category":"programming",
+    "difficulty":"hard",
+    "prompt":"What integer does this Python expression return? sum(i*j for i in range(6) for j in range(i) if (i+j)%3 == 0)",
+    "expected_answer":"35",
+    "family":"python_nested_loop"
+  },
+  {
+    "id":"ML0122",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"Find the next number in this geometric sequence: 28, 196, 1372, 9604.",
+    "expected_answer":"67228",
+    "family":"geometric_sequence"
+  },
+  {
+    "id":"ML0123",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"8 workers produce 8 items in 4 hours. At the same individual rate, how many hours do 16 workers need to produce 16 items? Return the number only.",
+    "expected_answer":"4",
+    "family":"worker_rate"
+  },
+  {
+    "id":"ML0126",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"Find the next number in this geometric sequence: 21, 147, 1029, 7203.",
+    "expected_answer":"50421",
+    "family":"geometric_sequence"
+  },
+  {
+    "id":"ML0127",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"5 workers produce 5 items in 7 hours. At the same individual rate, how many hours do 25 workers need to produce 25 items? Return the number only.",
+    "expected_answer":"7",
+    "family":"worker_rate"
+  },
+  {
+    "id":"ML0130",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"Find the next number in this geometric sequence: 23, 207, 1863, 16767.",
+    "expected_answer":"150903",
+    "family":"geometric_sequence"
+  },
+  {
+    "id":"ML0131",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"4 workers produce 4 items in 4 hours. At the same individual rate, how many hours do 12 workers need to produce 12 items? Return the number only.",
+    "expected_answer":"4",
+    "family":"worker_rate"
+  },
+  {
+    "id":"ML0134",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"Find the next number in this geometric sequence: 26, 260, 2600, 26000.",
+    "expected_answer":"260000",
+    "family":"geometric_sequence"
+  },
+  {
+    "id":"ML0135",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"10 workers produce 10 items in 4 hours. At the same individual rate, how many hours do 50 workers need to produce 50 items? Return the number only.",
+    "expected_answer":"4",
+    "family":"worker_rate"
+  },
+  {
+    "id":"ML0138",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"Find the next number in this geometric sequence: 15, 105, 735, 5145.",
+    "expected_answer":"36015",
+    "family":"geometric_sequence"
+  },
+  {
+    "id":"ML0139",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"5 workers produce 5 items in 3 hours. At the same individual rate, how many hours do 25 workers need to produce 25 items? Return the number only.",
+    "expected_answer":"3",
+    "family":"worker_rate"
+  },
+  {
+    "id":"ML0142",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"Find the next number in this geometric sequence: 27, 54, 108, 216.",
+    "expected_answer":"432",
+    "family":"geometric_sequence"
+  },
+  {
+    "id":"ML0143",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"3 workers produce 3 items in 3 hours. At the same individual rate, how many hours do 9 workers need to produce 9 items? Return the number only.",
+    "expected_answer":"3",
+    "family":"worker_rate"
+  },
+  {
+    "id":"ML0146",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"Find the next number in this geometric sequence: 22, 66, 198, 594.",
+    "expected_answer":"1782",
+    "family":"geometric_sequence"
+  },
+  {
+    "id":"ML0147",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"8 workers produce 8 items in 5 hours. At the same individual rate, how many hours do 40 workers need to produce 40 items? Return the number only.",
+    "expected_answer":"5",
+    "family":"worker_rate"
+  },
+  {
+    "id":"ML0150",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"Find the next number in this geometric sequence: 11, 110, 1100, 11000.",
+    "expected_answer":"110000",
+    "family":"geometric_sequence"
+  },
+  {
+    "id":"ML0151",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"2 workers produce 2 items in 7 hours. At the same individual rate, how many hours do 4 workers need to produce 4 items? Return the number only.",
+    "expected_answer":"7",
+    "family":"worker_rate"
+  },
+  {
+    "id":"ML0154",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"Find the next number in this geometric sequence: 27, 162, 972, 5832.",
+    "expected_answer":"34992",
+    "family":"geometric_sequence"
+  },
+  {
+    "id":"ML0155",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"7 workers produce 7 items in 2 hours. At the same individual rate, how many hours do 28 workers need to produce 28 items? Return the number only.",
+    "expected_answer":"2",
+    "family":"worker_rate"
+  },
+  {
+    "id":"ML0158",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"Find the next number in this geometric sequence: 8, 72, 648, 5832.",
+    "expected_answer":"52488",
+    "family":"geometric_sequence"
+  },
+  {
+    "id":"ML0159",
+    "category":"reasoning",
+    "difficulty":"medium",
+    "prompt":"2 workers produce 2 items in 7 hours. At the same individual rate, how many hours do 8 workers need to produce 8 items? Return the number only.",
+    "expected_answer":"7",
+    "family":"worker_rate"
+  },
+  {
+    "id":"ML0161",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the sum of the squares of all integers from 1 to 15 inclusive.",
+    "expected_answer":"1240",
+    "family":"sum_of_squares"
+  },
+  {
+    "id":"ML0162",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"How many shortest paths exist from (0,0) to (6,6) if each move is one unit right or one unit up?",
+    "expected_answer":"924",
+    "family":"grid_paths"
+  },
+  {
+    "id":"ML0165",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the sum of the squares of all integers from 1 to 16 inclusive.",
+    "expected_answer":"1496",
+    "family":"sum_of_squares"
+  },
+  {
+    "id":"ML0166",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"How many shortest paths exist from (0,0) to (7,7) if each move is one unit right or one unit up?",
+    "expected_answer":"3432",
+    "family":"grid_paths"
+  },
+  {
+    "id":"ML0169",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the sum of the squares of all integers from 1 to 26 inclusive.",
+    "expected_answer":"6201",
+    "family":"sum_of_squares"
+  },
+  {
+    "id":"ML0170",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"How many shortest paths exist from (0,0) to (5,5) if each move is one unit right or one unit up?",
+    "expected_answer":"252",
+    "family":"grid_paths"
+  },
+  {
+    "id":"ML0173",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the sum of the squares of all integers from 1 to 13 inclusive.",
+    "expected_answer":"819",
+    "family":"sum_of_squares"
+  },
+  {
+    "id":"ML0174",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"How many shortest paths exist from (0,0) to (10,10) if each move is one unit right or one unit up?",
+    "expected_answer":"184756",
+    "family":"grid_paths"
+  },
+  {
+    "id":"ML0177",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the sum of the squares of all integers from 1 to 28 inclusive.",
+    "expected_answer":"7714",
+    "family":"sum_of_squares"
+  },
+  {
+    "id":"ML0181",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the sum of the squares of all integers from 1 to 27 inclusive.",
+    "expected_answer":"6930",
+    "family":"sum_of_squares"
+  },
+  {
+    "id":"ML0186",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"How many shortest paths exist from (0,0) to (9,9) if each move is one unit right or one unit up?",
+    "expected_answer":"48620",
+    "family":"grid_paths"
+  },
+  {
+    "id":"ML0190",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"How many shortest paths exist from (0,0) to (8,8) if each move is one unit right or one unit up?",
+    "expected_answer":"12870",
+    "family":"grid_paths"
+  },
+  {
+    "id":"ML0193",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the sum of the squares of all integers from 1 to 30 inclusive.",
+    "expected_answer":"9455",
+    "family":"sum_of_squares"
+  },
+  {
+    "id":"ML0197",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the sum of the squares of all integers from 1 to 17 inclusive.",
+    "expected_answer":"1785",
+    "family":"sum_of_squares"
+  }
+]

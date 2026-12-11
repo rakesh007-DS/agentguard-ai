@@ -1,0 +1,314 @@
+[
+  {
+    "id":"ML0016",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Chemical symbol for carbon?",
+    "expected_answer":"C",
+    "family":"facts_3"
+  },
+  {
+    "id":"ML0017",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Chemical symbol for sodium?",
+    "expected_answer":"Na",
+    "family":"facts_3"
+  },
+  {
+    "id":"ML0018",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Chemical symbol for helium?",
+    "expected_answer":"He",
+    "family":"facts_3"
+  },
+  {
+    "id":"ML0019",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Chemical symbol for nitrogen?",
+    "expected_answer":"N",
+    "family":"facts_3"
+  },
+  {
+    "id":"ML0020",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Chemical symbol for potassium?",
+    "expected_answer":"K",
+    "family":"facts_3"
+  },
+  {
+    "id":"ML0036",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of months in one year?",
+    "expected_answer":"12",
+    "family":"facts_7"
+  },
+  {
+    "id":"ML0037",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of centimeters in one meter?",
+    "expected_answer":"100",
+    "family":"facts_7"
+  },
+  {
+    "id":"ML0038",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of meters in one kilometer?",
+    "expected_answer":"1000",
+    "family":"facts_7"
+  },
+  {
+    "id":"ML0039",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of grams in one kilogram?",
+    "expected_answer":"1000",
+    "family":"facts_7"
+  },
+  {
+    "id":"ML0040",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of millimeters in one centimeter?",
+    "expected_answer":"10",
+    "family":"facts_7"
+  },
+  {
+    "id":"ML0044",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"How many ways can 8 objects be selected from 18 distinct objects without replacement when order does not matter?",
+    "expected_answer":"43758",
+    "family":"combinations"
+  },
+  {
+    "id":"ML0048",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"How many ways can 8 objects be selected from 22 distinct objects without replacement when order does not matter?",
+    "expected_answer":"319770",
+    "family":"combinations"
+  },
+  {
+    "id":"ML0052",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"How many ways can 5 objects be selected from 28 distinct objects without replacement when order does not matter?",
+    "expected_answer":"98280",
+    "family":"combinations"
+  },
+  {
+    "id":"ML0056",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"How many ways can 6 objects be selected from 28 distinct objects without replacement when order does not matter?",
+    "expected_answer":"376740",
+    "family":"combinations"
+  },
+  {
+    "id":"ML0060",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"How many ways can 6 objects be selected from 18 distinct objects without replacement when order does not matter?",
+    "expected_answer":"18564",
+    "family":"combinations"
+  },
+  {
+    "id":"ML0064",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"How many ways can 7 objects be selected from 18 distinct objects without replacement when order does not matter?",
+    "expected_answer":"31824",
+    "family":"combinations"
+  },
+  {
+    "id":"ML0068",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"How many ways can 4 objects be selected from 21 distinct objects without replacement when order does not matter?",
+    "expected_answer":"5985",
+    "family":"combinations"
+  },
+  {
+    "id":"ML0076",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"How many ways can 6 objects be selected from 21 distinct objects without replacement when order does not matter?",
+    "expected_answer":"54264",
+    "family":"combinations"
+  },
+  {
+    "id":"ML0080",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"How many ways can 5 objects be selected from 22 distinct objects without replacement when order does not matter?",
+    "expected_answer":"26334",
+    "family":"combinations"
+  },
+  {
+    "id":"ML0124",
+    "category":"reasoning",
+    "difficulty":"hard",
+    "prompt":"How many integers from 1 to 47 inclusive are divisible by 3 or 5?",
+    "expected_answer":"21",
+    "family":"inclusion_exclusion"
+  },
+  {
+    "id":"ML0128",
+    "category":"reasoning",
+    "difficulty":"hard",
+    "prompt":"How many integers from 1 to 70 inclusive are divisible by 3 or 5?",
+    "expected_answer":"33",
+    "family":"inclusion_exclusion"
+  },
+  {
+    "id":"ML0132",
+    "category":"reasoning",
+    "difficulty":"hard",
+    "prompt":"How many integers from 1 to 51 inclusive are divisible by 3 or 5?",
+    "expected_answer":"24",
+    "family":"inclusion_exclusion"
+  },
+  {
+    "id":"ML0136",
+    "category":"reasoning",
+    "difficulty":"hard",
+    "prompt":"How many integers from 1 to 94 inclusive are divisible by 3 or 5?",
+    "expected_answer":"43",
+    "family":"inclusion_exclusion"
+  },
+  {
+    "id":"ML0140",
+    "category":"reasoning",
+    "difficulty":"hard",
+    "prompt":"How many integers from 1 to 31 inclusive are divisible by 3 or 5?",
+    "expected_answer":"14",
+    "family":"inclusion_exclusion"
+  },
+  {
+    "id":"ML0144",
+    "category":"reasoning",
+    "difficulty":"hard",
+    "prompt":"How many integers from 1 to 74 inclusive are divisible by 3 or 5?",
+    "expected_answer":"34",
+    "family":"inclusion_exclusion"
+  },
+  {
+    "id":"ML0148",
+    "category":"reasoning",
+    "difficulty":"hard",
+    "prompt":"How many integers from 1 to 87 inclusive are divisible by 3 or 5?",
+    "expected_answer":"41",
+    "family":"inclusion_exclusion"
+  },
+  {
+    "id":"ML0152",
+    "category":"reasoning",
+    "difficulty":"hard",
+    "prompt":"How many integers from 1 to 88 inclusive are divisible by 3 or 5?",
+    "expected_answer":"41",
+    "family":"inclusion_exclusion"
+  },
+  {
+    "id":"ML0156",
+    "category":"reasoning",
+    "difficulty":"hard",
+    "prompt":"How many integers from 1 to 75 inclusive are divisible by 3 or 5?",
+    "expected_answer":"35",
+    "family":"inclusion_exclusion"
+  },
+  {
+    "id":"ML0160",
+    "category":"reasoning",
+    "difficulty":"hard",
+    "prompt":"How many integers from 1 to 84 inclusive are divisible by 3 or 5?",
+    "expected_answer":"39",
+    "family":"inclusion_exclusion"
+  },
+  {
+    "id":"ML0164",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Count the integers from 1 to 127 inclusive that are divisible by exactly one of 2, 3 or 5.",
+    "expected_answer":"60",
+    "family":"exclusive_divisibility"
+  },
+  {
+    "id":"ML0168",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Count the integers from 1 to 149 inclusive that are divisible by exactly one of 2, 3 or 5.",
+    "expected_answer":"70",
+    "family":"exclusive_divisibility"
+  },
+  {
+    "id":"ML0172",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Count the integers from 1 to 52 inclusive that are divisible by exactly one of 2, 3 or 5.",
+    "expected_answer":"24",
+    "family":"exclusive_divisibility"
+  },
+  {
+    "id":"ML0176",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Count the integers from 1 to 80 inclusive that are divisible by exactly one of 2, 3 or 5.",
+    "expected_answer":"36",
+    "family":"exclusive_divisibility"
+  },
+  {
+    "id":"ML0180",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Count the integers from 1 to 147 inclusive that are divisible by exactly one of 2, 3 or 5.",
+    "expected_answer":"69",
+    "family":"exclusive_divisibility"
+  },
+  {
+    "id":"ML0184",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Count the integers from 1 to 120 inclusive that are divisible by exactly one of 2, 3 or 5.",
+    "expected_answer":"56",
+    "family":"exclusive_divisibility"
+  },
+  {
+    "id":"ML0188",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Count the integers from 1 to 77 inclusive that are divisible by exactly one of 2, 3 or 5.",
+    "expected_answer":"36",
+    "family":"exclusive_divisibility"
+  },
+  {
+    "id":"ML0192",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Count the integers from 1 to 135 inclusive that are divisible by exactly one of 2, 3 or 5.",
+    "expected_answer":"63",
+    "family":"exclusive_divisibility"
+  },
+  {
+    "id":"ML0196",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Count the integers from 1 to 65 inclusive that are divisible by exactly one of 2, 3 or 5.",
+    "expected_answer":"32",
+    "family":"exclusive_divisibility"
+  },
+  {
+    "id":"ML0200",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Count the integers from 1 to 125 inclusive that are divisible by exactly one of 2, 3 or 5.",
+    "expected_answer":"60",
+    "family":"exclusive_divisibility"
+  }
+]

@@ -1,0 +1,346 @@
+[
+  {
+    "id":"ML0026",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of sides in a hexagon?",
+    "expected_answer":"6",
+    "family":"facts_5"
+  },
+  {
+    "id":"ML0027",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of sides in an octagon?",
+    "expected_answer":"8",
+    "family":"facts_5"
+  },
+  {
+    "id":"ML0028",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of sides in a pentagon?",
+    "expected_answer":"5",
+    "family":"facts_5"
+  },
+  {
+    "id":"ML0029",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of degrees in a right angle?",
+    "expected_answer":"90",
+    "family":"facts_5"
+  },
+  {
+    "id":"ML0030",
+    "category":"general",
+    "difficulty":"easy",
+    "prompt":"Number of degrees in a full rotation?",
+    "expected_answer":"360",
+    "family":"facts_5"
+  },
+  {
+    "id":"ML0043",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"Find the greatest common divisor of 328 and 242.",
+    "expected_answer":"2",
+    "family":"gcd"
+  },
+  {
+    "id":"ML0047",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"Find the greatest common divisor of 195 and 323.",
+    "expected_answer":"1",
+    "family":"gcd"
+  },
+  {
+    "id":"ML0051",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"Find the greatest common divisor of 765 and 818.",
+    "expected_answer":"1",
+    "family":"gcd"
+  },
+  {
+    "id":"ML0055",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"Find the greatest common divisor of 925 and 263.",
+    "expected_answer":"1",
+    "family":"gcd"
+  },
+  {
+    "id":"ML0059",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"Find the greatest common divisor of 194 and 489.",
+    "expected_answer":"1",
+    "family":"gcd"
+  },
+  {
+    "id":"ML0063",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"Find the greatest common divisor of 570 and 649.",
+    "expected_answer":"1",
+    "family":"gcd"
+  },
+  {
+    "id":"ML0067",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"Find the greatest common divisor of 982 and 470.",
+    "expected_answer":"2",
+    "family":"gcd"
+  },
+  {
+    "id":"ML0071",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"Find the greatest common divisor of 975 and 338.",
+    "expected_answer":"13",
+    "family":"gcd"
+  },
+  {
+    "id":"ML0075",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"Find the greatest common divisor of 479 and 463.",
+    "expected_answer":"1",
+    "family":"gcd"
+  },
+  {
+    "id":"ML0079",
+    "category":"math",
+    "difficulty":"hard",
+    "prompt":"Find the greatest common divisor of 275 and 646.",
+    "expected_answer":"1",
+    "family":"gcd"
+  },
+  {
+    "id":"ML0083",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(x*x for x in range(19) if x % 2 == 0)?",
+    "expected_answer":"1140",
+    "family":"python_comprehension"
+  },
+  {
+    "id":"ML0087",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(x*x for x in range(17) if x % 2 == 0)?",
+    "expected_answer":"816",
+    "family":"python_comprehension"
+  },
+  {
+    "id":"ML0091",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(x*x for x in range(13) if x % 2 == 0)?",
+    "expected_answer":"364",
+    "family":"python_comprehension"
+  },
+  {
+    "id":"ML0095",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(x*x for x in range(25) if x % 2 == 0)?",
+    "expected_answer":"2600",
+    "family":"python_comprehension"
+  },
+  {
+    "id":"ML0099",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(x*x for x in range(22) if x % 2 == 0)?",
+    "expected_answer":"1540",
+    "family":"python_comprehension"
+  },
+  {
+    "id":"ML0103",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(x*x for x in range(12) if x % 2 == 0)?",
+    "expected_answer":"220",
+    "family":"python_comprehension"
+  },
+  {
+    "id":"ML0107",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(x*x for x in range(15) if x % 2 == 0)?",
+    "expected_answer":"560",
+    "family":"python_comprehension"
+  },
+  {
+    "id":"ML0111",
+    "category":"programming",
+    "difficulty":"medium",
+    "prompt":"What is the output of Python sum(x*x for x in range(6) if x % 2 == 0)?",
+    "expected_answer":"20",
+    "family":"python_comprehension"
+  },
+  {
+    "id":"ML0121",
+    "category":"reasoning",
+    "difficulty":"easy",
+    "prompt":"Find the next number: 28, 35, 42, 49. The sequence has a constant difference.",
+    "expected_answer":"56",
+    "family":"arithmetic_sequence"
+  },
+  {
+    "id":"ML0125",
+    "category":"reasoning",
+    "difficulty":"easy",
+    "prompt":"Find the next number: 21, 28, 35, 42. The sequence has a constant difference.",
+    "expected_answer":"49",
+    "family":"arithmetic_sequence"
+  },
+  {
+    "id":"ML0129",
+    "category":"reasoning",
+    "difficulty":"easy",
+    "prompt":"Find the next number: 23, 32, 41, 50. The sequence has a constant difference.",
+    "expected_answer":"59",
+    "family":"arithmetic_sequence"
+  },
+  {
+    "id":"ML0133",
+    "category":"reasoning",
+    "difficulty":"easy",
+    "prompt":"Find the next number: 26, 36, 46, 56. The sequence has a constant difference.",
+    "expected_answer":"66",
+    "family":"arithmetic_sequence"
+  },
+  {
+    "id":"ML0137",
+    "category":"reasoning",
+    "difficulty":"easy",
+    "prompt":"Find the next number: 15, 22, 29, 36. The sequence has a constant difference.",
+    "expected_answer":"43",
+    "family":"arithmetic_sequence"
+  },
+  {
+    "id":"ML0141",
+    "category":"reasoning",
+    "difficulty":"easy",
+    "prompt":"Find the next number: 27, 29, 31, 33. The sequence has a constant difference.",
+    "expected_answer":"35",
+    "family":"arithmetic_sequence"
+  },
+  {
+    "id":"ML0145",
+    "category":"reasoning",
+    "difficulty":"easy",
+    "prompt":"Find the next number: 22, 25, 28, 31. The sequence has a constant difference.",
+    "expected_answer":"34",
+    "family":"arithmetic_sequence"
+  },
+  {
+    "id":"ML0149",
+    "category":"reasoning",
+    "difficulty":"easy",
+    "prompt":"Find the next number: 11, 21, 31, 41. The sequence has a constant difference.",
+    "expected_answer":"51",
+    "family":"arithmetic_sequence"
+  },
+  {
+    "id":"ML0153",
+    "category":"reasoning",
+    "difficulty":"easy",
+    "prompt":"Find the next number: 27, 33, 39, 45. The sequence has a constant difference.",
+    "expected_answer":"51",
+    "family":"arithmetic_sequence"
+  },
+  {
+    "id":"ML0157",
+    "category":"reasoning",
+    "difficulty":"easy",
+    "prompt":"Find the next number: 8, 17, 26, 35. The sequence has a constant difference.",
+    "expected_answer":"44",
+    "family":"arithmetic_sequence"
+  },
+  {
+    "id":"ML0163",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the remainder when 420 raised to the power 9 is divided by 23.",
+    "expected_answer":"16",
+    "family":"modular_arithmetic"
+  },
+  {
+    "id":"ML0167",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the remainder when 291 raised to the power 7 is divided by 23.",
+    "expected_answer":"11",
+    "family":"modular_arithmetic"
+  },
+  {
+    "id":"ML0171",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the remainder when 406 raised to the power 10 is divided by 22.",
+    "expected_answer":"12",
+    "family":"modular_arithmetic"
+  },
+  {
+    "id":"ML0175",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the remainder when 257 raised to the power 8 is divided by 19.",
+    "expected_answer":"17",
+    "family":"modular_arithmetic"
+  },
+  {
+    "id":"ML0179",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the remainder when 143 raised to the power 12 is divided by 19.",
+    "expected_answer":"7",
+    "family":"modular_arithmetic"
+  },
+  {
+    "id":"ML0183",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the remainder when 165 raised to the power 15 is divided by 22.",
+    "expected_answer":"11",
+    "family":"modular_arithmetic"
+  },
+  {
+    "id":"ML0187",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the remainder when 370 raised to the power 14 is divided by 22.",
+    "expected_answer":"14",
+    "family":"modular_arithmetic"
+  },
+  {
+    "id":"ML0191",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the remainder when 465 raised to the power 9 is divided by 22.",
+    "expected_answer":"15",
+    "family":"modular_arithmetic"
+  },
+  {
+    "id":"ML0195",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the remainder when 324 raised to the power 13 is divided by 22.",
+    "expected_answer":"4",
+    "family":"modular_arithmetic"
+  },
+  {
+    "id":"ML0199",
+    "category":"complex",
+    "difficulty":"hard",
+    "prompt":"Calculate the remainder when 132 raised to the power 10 is divided by 19.",
+    "expected_answer":"1",
+    "family":"modular_arithmetic"
+  }
+]
