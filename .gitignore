@@ -9,3 +9,8 @@ node_modules/
 .next/
 .DS_Store
 *.db
+
+# Generated training predictions and model artifacts
+evaluation/training/*_labels.jsonl
+evaluation/training/*.csv
+models/*.joblib

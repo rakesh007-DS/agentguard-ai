@@ -189,7 +189,10 @@
     "difficulty": "easy",
     "prompt": "Natural satellite of Earth?",
     "expected_answer": "Moon",
-    "family": "facts_4"
+    "family": "facts_4",
+    "accepted_answers": [
+      "The Moon"
+    ]
   },
   {
     "id": "ML0025",
@@ -245,7 +248,8 @@
     "difficulty": "easy",
     "prompt": "Number of bits in a byte?",
     "expected_answer": "8",
-    "family": "facts_6"
+    "family": "facts_6",
+    "unit": "bits"
   },
   {
     "id": "ML0032",

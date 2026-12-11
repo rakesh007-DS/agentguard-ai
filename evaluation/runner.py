@@ -5,7 +5,7 @@ from backend.app.providers.registry import get_providers
 from backend.app.providers.client import ProviderError
 from backend.app.services.router import route_prompt
 from backend.app.services.pricing import estimate_cost
-from evaluation.scorer import score_answer
+from evaluation.scorer import score_question
 
 
 STRATEGIES = [
@@ -78,12 +78,7 @@ async def evaluate_question(question, strategy, providers):
 
         record.update({
             "predicted": predicted,
-            "score": score_answer(
-                predicted,
-                question["expected_answer"],
-                unit=question.get("unit"),
-                variable=question.get("variable")
-            ),
+            "score": score_question(predicted, question),
             "status": "success",
             "total_tokens": usage.get("total_tokens"),
             "estimated_cost_usd": estimate_cost(

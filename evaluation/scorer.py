@@ -36,6 +36,12 @@ def normalize_numeric(answer, unit=None, variable=None):
             text
         )
 
+    if re.fullmatch(
+        r"[+-]?\d{1,3}(,\d{3})+(\.\d+)?",
+        text
+    ):
+        text = text.replace(",", "")
+
     try:
         number = Decimal(text)
 
@@ -74,4 +80,22 @@ def score_answer(predicted, expected, unit=None, variable=None):
         predicted_number is not None
         and expected_number is not None
         and predicted_number == expected_number
+    )
+
+
+def score_question(predicted, question):
+
+    answers = [
+        question["expected_answer"],
+        *question.get("accepted_answers", [])
+    ]
+
+    return max(
+        score_answer(
+            predicted,
+            expected,
+            unit=question.get("unit"),
+            variable=question.get("variable")
+        )
+        for expected in answers
     )

@@ -51,3 +51,43 @@ def test_numeric_answer_formats(
         unit=unit,
         variable=variable
     ) == score
+
+
+@pytest.mark.parametrize(
+    "predicted, expected, score",
+    [
+        ("184,756", "184756", 1),
+        ("1,000", "1000", 1),
+        ("184,755", "184756", 0),
+        ("18,4756", "184756", 0)
+    ]
+)
+def test_formatted_numbers(predicted, expected, score):
+
+    assert score_answer(predicted, expected) == score
+
+
+def test_accepted_answers():
+
+    from evaluation.scorer import score_question
+
+    question = {
+        "expected_answer": "Moon",
+        "accepted_answers": ["The Moon"]
+    }
+
+    assert score_question("The Moon.", question) == 1
+    assert score_question("Mars", question) == 0
+
+
+def test_bits_unit():
+
+    from evaluation.scorer import score_question
+
+    question = {
+        "expected_answer": "8",
+        "unit": "bits"
+    }
+
+    assert score_question("8 bits", question) == 1
+    assert score_question("8 bytes", question) == 0
