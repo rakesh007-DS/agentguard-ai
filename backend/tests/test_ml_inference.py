@@ -9,13 +9,18 @@ from backend.app.main import app
 
 def test_difficulty_prediction(monkeypatch):
     model = Mock()
-    model.classes_ = ["easy", "hard", "medium"]
+    model.classes_ = [0, 1, 2]
+
+    encoder = Mock()
+    encoder.inverse_transform.return_value = [
+        "easy", "hard", "medium"
+    ]
     model.predict_proba.return_value = [
         [0.8, 0.1, 0.1]
     ]
 
     monkeypatch.setattr(
-        inference, "load_model", lambda: model
+        inference, "load_model", lambda: {"model": model, "encoder": encoder}
     )
 
     result = inference.predict_difficulty(
