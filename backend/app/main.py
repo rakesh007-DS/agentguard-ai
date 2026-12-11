@@ -73,3 +73,9 @@ from backend.app.api.security import router as security_router
 
 app.add_middleware(SecurityMiddleware)
 app.include_router(security_router)
+
+
+# Human approval workflow
+from backend.app.api.approvals import router as approvals_router
+
+app.include_router(approvals_router)
