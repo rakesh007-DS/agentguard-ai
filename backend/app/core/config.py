@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     app_port: int = 8000
     log_level: str = "INFO"
 
+    agentguard_auth_required: bool = False
+    agentguard_access_key: SecretStr = SecretStr("")
+
     groq_api_key: SecretStr = SecretStr("")
     openrouter_api_key: SecretStr = SecretStr("")
 

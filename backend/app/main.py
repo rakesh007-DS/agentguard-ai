@@ -79,3 +79,11 @@ app.include_router(security_router)
 from backend.app.api.approvals import router as approvals_router
 
 app.include_router(approvals_router)
+
+
+# API access protection
+from backend.app.security.authentication import (
+    AuthenticationMiddleware
+)
+
+app.add_middleware(AuthenticationMiddleware)
