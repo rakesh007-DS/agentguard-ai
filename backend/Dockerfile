@@ -18,6 +18,8 @@ COPY backend /app/backend
 COPY evaluation /app/evaluation
 COPY pytest.ini /app/pytest.ini
 
+RUN python -m evaluation.training.train_difficulty
+
 RUN mkdir -p /app/data \
     && chown -R agentguard:agentguard /app
 

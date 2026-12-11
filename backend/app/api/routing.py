@@ -8,6 +8,7 @@ from starlette.concurrency import run_in_threadpool
 
 from backend.app.schemas.chat import AutoChatRequest
 from backend.app.services.router import route_prompt
+from backend.app.ml.inference import predict_difficulty
 from backend.app.services.fallback import execute_with_fallback
 from backend.app.providers.registry import get_providers
 from backend.app.providers.client import ProviderError
@@ -29,13 +30,21 @@ async def record_request(result, decision, status):
 
 @router.post("/route")
 def preview_route(request: AutoChatRequest):
-    return route_prompt(request.prompt)
+    decision = route_prompt(request.prompt)
+    decision["ml_prediction"] = predict_difficulty(
+        request.prompt
+    )
+    return decision
 
 
 @router.post("/chat/auto")
 async def automatic_chat(request: AutoChatRequest):
     start = perf_counter()
     decision = route_prompt(request.prompt)
+
+    decision["ml_prediction"] = await run_in_threadpool(
+        predict_difficulty, request.prompt
+    )
 
     messages = [
         {"role": "user", "content": request.prompt}
