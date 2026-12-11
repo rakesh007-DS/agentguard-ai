@@ -1,0 +1,394 @@
+[
+  {
+    "id": "ADV0001",
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "Calculate 93810^214 modulo 1409. Return the integer only.",
+    "expected_answer": "644",
+    "family": "advanced_modular_power"
+  },
+  {
+    "id": "ADV0002",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "What integer does this Python expression return? sum((i*j+k)%17 for i in range(47) for j in range(i) for k in range(7) if (i+j+k)%5 == 0)",
+    "expected_answer": "11598",
+    "family": "advanced_nested_loops"
+  },
+  {
+    "id": "ADV0003",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "A sequence starts with a0=9, a1=9. For k>=2, ak=(3*a(k-1)+2*a(k-2)+k) modulo 997. Calculate a17. Return the integer only.",
+    "expected_answer": "896",
+    "family": "advanced_recurrence"
+  },
+  {
+    "id": "ADV0004",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "Evaluate this Python expression: ((23434 ^ 98696) << 3) & 65535. Return the decimal integer only.",
+    "expected_answer": "53264",
+    "family": "advanced_bitwise"
+  },
+  {
+    "id": "ADV0005",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "How many integers from 1 to 4033 inclusive are divisible by exactly two of 3, 5, 7 and 11?",
+    "expected_answer": "573",
+    "family": "advanced_divisibility"
+  },
+  {
+    "id": "ADV0006",
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "Calculate 81482^189 modulo 7912. Return the integer only.",
+    "expected_answer": "2280",
+    "family": "advanced_modular_power"
+  },
+  {
+    "id": "ADV0007",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "What integer does this Python expression return? sum((i*j+k)%17 for i in range(32) for j in range(i) for k in range(7) if (i+j+k)%5 == 0)",
+    "expected_answer": "5326",
+    "family": "advanced_nested_loops"
+  },
+  {
+    "id": "ADV0008",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "A sequence starts with a0=2, a1=4. For k>=2, ak=(3*a(k-1)+2*a(k-2)+k) modulo 997. Calculate a18. Return the integer only.",
+    "expected_answer": "565",
+    "family": "advanced_recurrence"
+  },
+  {
+    "id": "ADV0009",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "Evaluate this Python expression: ((40495 ^ 76237) << 3) & 65535. Return the decimal integer only.",
+    "expected_answer": "48912",
+    "family": "advanced_bitwise"
+  },
+  {
+    "id": "ADV0010",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "How many integers from 1 to 3465 inclusive are divisible by exactly two of 3, 5, 7 and 11?",
+    "expected_answer": "492",
+    "family": "advanced_divisibility"
+  },
+  {
+    "id": "ADV0011",
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "Calculate 13478^674 modulo 4257. Return the integer only.",
+    "expected_answer": "2941",
+    "family": "advanced_modular_power"
+  },
+  {
+    "id": "ADV0012",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "What integer does this Python expression return? sum((i*j+k)%17 for i in range(64) for j in range(i) for k in range(7) if (i+j+k)%5 == 0)",
+    "expected_answer": "21661",
+    "family": "advanced_nested_loops"
+  },
+  {
+    "id": "ADV0013",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "A sequence starts with a0=15, a1=9. For k>=2, ak=(3*a(k-1)+2*a(k-2)+k) modulo 997. Calculate a22. Return the integer only.",
+    "expected_answer": "347",
+    "family": "advanced_recurrence"
+  },
+  {
+    "id": "ADV0014",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "Evaluate this Python expression: ((87236 ^ 46463) << 3) & 65535. Return the decimal integer only.",
+    "expected_answer": "3544",
+    "family": "advanced_bitwise"
+  },
+  {
+    "id": "ADV0015",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "How many integers from 1 to 4315 inclusive are divisible by exactly two of 3, 5, 7 and 11?",
+    "expected_answer": "609",
+    "family": "advanced_divisibility"
+  },
+  {
+    "id": "ADV0016",
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "Calculate 10851^877 modulo 3615. Return the integer only.",
+    "expected_answer": "1311",
+    "family": "advanced_modular_power"
+  },
+  {
+    "id": "ADV0017",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "What integer does this Python expression return? sum((i*j+k)%17 for i in range(57) for j in range(i) for k in range(7) if (i+j+k)%5 == 0)",
+    "expected_answer": "16981",
+    "family": "advanced_nested_loops"
+  },
+  {
+    "id": "ADV0018",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "A sequence starts with a0=12, a1=10. For k>=2, ak=(3*a(k-1)+2*a(k-2)+k) modulo 997. Calculate a17. Return the integer only.",
+    "expected_answer": "458",
+    "family": "advanced_recurrence"
+  },
+  {
+    "id": "ADV0019",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "Evaluate this Python expression: ((38221 ^ 54118) << 3) & 65535. Return the decimal integer only.",
+    "expected_answer": "12632",
+    "family": "advanced_bitwise"
+  },
+  {
+    "id": "ADV0020",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "How many integers from 1 to 1418 inclusive are divisible by exactly two of 3, 5, 7 and 11?",
+    "expected_answer": "202",
+    "family": "advanced_divisibility"
+  },
+  {
+    "id": "ADV0021",
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "Calculate 22156^489 modulo 2584. Return the integer only.",
+    "expected_answer": "1984",
+    "family": "advanced_modular_power"
+  },
+  {
+    "id": "ADV0022",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "What integer does this Python expression return? sum((i*j+k)%17 for i in range(52) for j in range(i) for k in range(7) if (i+j+k)%5 == 0)",
+    "expected_answer": "14008",
+    "family": "advanced_nested_loops"
+  },
+  {
+    "id": "ADV0023",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "A sequence starts with a0=13, a1=10. For k>=2, ak=(3*a(k-1)+2*a(k-2)+k) modulo 997. Calculate a15. Return the integer only.",
+    "expected_answer": "689",
+    "family": "advanced_recurrence"
+  },
+  {
+    "id": "ADV0024",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "Evaluate this Python expression: ((70217 ^ 80284) << 3) & 65535. Return the decimal integer only.",
+    "expected_answer": "24232",
+    "family": "advanced_bitwise"
+  },
+  {
+    "id": "ADV0025",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "How many integers from 1 to 1511 inclusive are divisible by exactly two of 3, 5, 7 and 11?",
+    "expected_answer": "215",
+    "family": "advanced_divisibility"
+  },
+  {
+    "id": "ADV0026",
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "Calculate 59615^180 modulo 5803. Return the integer only.",
+    "expected_answer": "1646",
+    "family": "advanced_modular_power"
+  },
+  {
+    "id": "ADV0027",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "What integer does this Python expression return? sum((i*j+k)%17 for i in range(70) for j in range(i) for k in range(7) if (i+j+k)%5 == 0)",
+    "expected_answer": "25684",
+    "family": "advanced_nested_loops"
+  },
+  {
+    "id": "ADV0028",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "A sequence starts with a0=13, a1=20. For k>=2, ak=(3*a(k-1)+2*a(k-2)+k) modulo 997. Calculate a18. Return the integer only.",
+    "expected_answer": "45",
+    "family": "advanced_recurrence"
+  },
+  {
+    "id": "ADV0029",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "Evaluate this Python expression: ((19116 ^ 16006) << 3) & 65535. Return the decimal integer only.",
+    "expected_answer": "41296",
+    "family": "advanced_bitwise"
+  },
+  {
+    "id": "ADV0030",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "How many integers from 1 to 3708 inclusive are divisible by exactly two of 3, 5, 7 and 11?",
+    "expected_answer": "527",
+    "family": "advanced_divisibility"
+  },
+  {
+    "id": "ADV0031",
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "Calculate 39871^891 modulo 5741. Return the integer only.",
+    "expected_answer": "5146",
+    "family": "advanced_modular_power"
+  },
+  {
+    "id": "ADV0032",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "What integer does this Python expression return? sum((i*j+k)%17 for i in range(35) for j in range(i) for k in range(7) if (i+j+k)%5 == 0)",
+    "expected_answer": "6181",
+    "family": "advanced_nested_loops"
+  },
+  {
+    "id": "ADV0033",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "A sequence starts with a0=9, a1=5. For k>=2, ak=(3*a(k-1)+2*a(k-2)+k) modulo 997. Calculate a21. Return the integer only.",
+    "expected_answer": "970",
+    "family": "advanced_recurrence"
+  },
+  {
+    "id": "ADV0034",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "Evaluate this Python expression: ((46434 ^ 69429) << 3) & 65535. Return the decimal integer only.",
+    "expected_answer": "53944",
+    "family": "advanced_bitwise"
+  },
+  {
+    "id": "ADV0035",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "How many integers from 1 to 3603 inclusive are divisible by exactly two of 3, 5, 7 and 11?",
+    "expected_answer": "514",
+    "family": "advanced_divisibility"
+  },
+  {
+    "id": "ADV0036",
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "Calculate 57819^266 modulo 7065. Return the integer only.",
+    "expected_answer": "6426",
+    "family": "advanced_modular_power"
+  },
+  {
+    "id": "ADV0038",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "A sequence starts with a0=8, a1=10. For k>=2, ak=(3*a(k-1)+2*a(k-2)+k) modulo 997. Calculate a25. Return the integer only.",
+    "expected_answer": "127",
+    "family": "advanced_recurrence"
+  },
+  {
+    "id": "ADV0039",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "Evaluate this Python expression: ((94939 ^ 19358) << 3) & 65535. Return the decimal integer only.",
+    "expected_answer": "51752",
+    "family": "advanced_bitwise"
+  },
+  {
+    "id": "ADV0040",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "How many integers from 1 to 3495 inclusive are divisible by exactly two of 3, 5, 7 and 11?",
+    "expected_answer": "495",
+    "family": "advanced_divisibility"
+  },
+  {
+    "id": "ADV0041",
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "Calculate 93227^275 modulo 9751. Return the integer only.",
+    "expected_answer": "4614",
+    "family": "advanced_modular_power"
+  },
+  {
+    "id": "ADV0042",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "What integer does this Python expression return? sum((i*j+k)%17 for i in range(45) for j in range(i) for k in range(7) if (i+j+k)%5 == 0)",
+    "expected_answer": "10570",
+    "family": "advanced_nested_loops"
+  },
+  {
+    "id": "ADV0043",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "A sequence starts with a0=7, a1=16. For k>=2, ak=(3*a(k-1)+2*a(k-2)+k) modulo 997. Calculate a21. Return the integer only.",
+    "expected_answer": "897",
+    "family": "advanced_recurrence"
+  },
+  {
+    "id": "ADV0044",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "Evaluate this Python expression: ((45382 ^ 93886) << 3) & 65535. Return the decimal integer only.",
+    "expected_answer": "65472",
+    "family": "advanced_bitwise"
+  },
+  {
+    "id": "ADV0045",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "How many integers from 1 to 3818 inclusive are divisible by exactly two of 3, 5, 7 and 11?",
+    "expected_answer": "543",
+    "family": "advanced_divisibility"
+  },
+  {
+    "id": "ADV0046",
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "Calculate 83000^324 modulo 6313. Return the integer only.",
+    "expected_answer": "997",
+    "family": "advanced_modular_power"
+  },
+  {
+    "id": "ADV0047",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "What integer does this Python expression return? sum((i*j+k)%17 for i in range(33) for j in range(i) for k in range(7) if (i+j+k)%5 == 0)",
+    "expected_answer": "5669",
+    "family": "advanced_nested_loops"
+  },
+  {
+    "id": "ADV0048",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "A sequence starts with a0=9, a1=3. For k>=2, ak=(3*a(k-1)+2*a(k-2)+k) modulo 997. Calculate a20. Return the integer only.",
+    "expected_answer": "182",
+    "family": "advanced_recurrence"
+  },
+  {
+    "id": "ADV0049",
+    "category": "programming",
+    "difficulty": "hard",
+    "prompt": "Evaluate this Python expression: ((62581 ^ 45093) << 3) & 65535. Return the decimal integer only.",
+    "expected_answer": "8832",
+    "family": "advanced_bitwise"
+  },
+  {
+    "id": "ADV0050",
+    "category": "reasoning",
+    "difficulty": "hard",
+    "prompt": "How many integers from 1 to 1271 inclusive are divisible by exactly two of 3, 5, 7 and 11?",
+    "expected_answer": "182",
+    "family": "advanced_divisibility"
+  }
+]
