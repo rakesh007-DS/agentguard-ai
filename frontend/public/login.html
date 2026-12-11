@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrator Login — AgentGuard AI</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --background: #0a0e13;
+    --surface: #10171f;
+    --border: #29343e;
+    --text: #e7ebef;
+    --muted: #9ba8b4;
+    --accent: #39d0d8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.login {
+    width: 100%;
+    max-width: 440px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.mark {
+    width: 36px;
+    height: 36px;
+    color: var(--accent);
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+    margin: 0 0 12px;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+form { margin-top: 32px; }
+
+label {
+    display: block;
+    font-size: 14px;
+    margin: 20px 0 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 16px;
+}
+
+input:focus-visible, button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+button {
+    width: 100%;
+    margin-top: 28px;
+    padding: 14px;
+    background: var(--text);
+    color: var(--background);
+    border: 0;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { background: var(--accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+#status {
+    min-height: 24px;
+    font-size: 14px;
+    color: #e99797;
+}
+
+a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+a:hover { color: var(--accent); }
+
+footer {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+}
+</style>
+</head>
+
+<body>
+<main class="login">
+
+    <div class="brand">
+        <svg class="mark" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="1.5" aria-hidden="true">
+            <path d="M12 2L21 6V12C21 17 16 21 12 22
+                     C8 21 3 17 3 12V6Z"/>
+            <path d="M8 12L11 15L16 9"/>
+        </svg>
+        AgentGuard AI
+    </div>
+
+    <h1>Operator access.</h1>
+
+    <p>
+        Sign in to manage live AI agents,
+        model routing and infrastructure telemetry.
+    </p>
+
+    <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" name="username"
+               autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password"
+               type="password"
+               autocomplete="current-password" required>
+
+        <button id="submit" type="submit">
+            Sign in
+        </button>
+
+        <p id="status" role="status"></p>
+    </form>
+
+    <a href="/ops-arena.html">
+        &larr; Return to public demonstration
+    </a>
+
+    <footer>
+        AgentGuard AI / Restricted operator environment
+    </footer>
+
+</main>
+
+<script src="/login.js" defer></script>
+</body>
+</html>
