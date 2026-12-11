@@ -1,3 +1,5 @@
+from backend.app.security.tool_guard import enforce_tool_permission
+
 import json
 from time import perf_counter
 
@@ -36,6 +38,8 @@ async def run_agent(prompt):
         tool_output = None
 
         if plan["tool"] is not None:
+
+            await enforce_tool_permission(plan["tool"])
 
             result = await session.call_tool(
                 plan["tool"],

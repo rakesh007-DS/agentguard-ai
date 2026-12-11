@@ -1,3 +1,5 @@
+from backend.app.security.tool_guard import enforce_tool_permission
+
 from backend.app.providers.client import ProviderError
 import json
 from time import perf_counter
@@ -53,6 +55,8 @@ async def run_multi_agent(prompt):
                 break
 
             executed.add(signature)
+
+            await enforce_tool_permission(plan["tool"])
 
             result = await session.call_tool(
                 plan["tool"],
