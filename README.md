@@ -174,18 +174,6 @@ evaluation/     datasets, benchmark runner, training and model comparison
 frontend/       Next.js app and Ops Arena dashboard
 ```
 
-## Roadmap
-
-- [x] Multi-provider gateway with retries, circuit breakers and fallback
-- [x] Rule-based routing with cost and latency analytics
-- [x] ML difficulty classifier in shadow mode
-- [x] Security middleware, tool policy and human approval workflow
-- [x] MCP server with GitHub repository tools
-- [x] Dockerised deployment with CI
-- [ ] Validate the ML classifier, then enable active ML routing
-- [ ] Isolated code-execution sandbox for approved actions, local first, then cloud
-- [ ] Autonomous code correction behind human approval
-
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
