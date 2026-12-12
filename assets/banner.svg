@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="AgentGuard AI">
+<defs>
+<radialGradient id="g" cx="18%" cy="50%" r="55%"><stop offset="0" stop-color="#E0662B" stop-opacity=".28"/><stop offset="1" stop-color="#E0662B" stop-opacity="0"/></radialGradient>
+<pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".04"/></pattern>
+</defs>
+<rect width="1280" height="340" fill="#0A0A0B"/><rect width="1280" height="340" fill="url(#p)"/><rect width="1280" height="340" fill="url(#g)"/>
+<g transform="translate(190 170)">
+<ellipse rx="150" ry="54" fill="none" stroke="#E0662B" stroke-opacity=".35" stroke-dasharray="3 9"/>
+<polygon points="0,-78 68,-39 0,0 -68,-39" fill="#E0662B" fill-opacity=".75" stroke="#E0662B"/>
+<polygon points="-68,-39 0,0 0,78 -68,39" fill="#E0662B" fill-opacity=".18" stroke="#E0662B" stroke-opacity=".8"/>
+<polygon points="68,-39 0,0 0,78 68,39" fill="#C08258" fill-opacity=".35" stroke="#E0662B" stroke-opacity=".8"/>
+<g fill="#E0662B" fill-opacity=".9"><circle cx="-150" cy="0" r="5"/><circle cx="150" cy="0" r="5"/><circle cx="0" cy="-54" r="5"/><circle cx="0" cy="54" r="5"/></g>
+</g>
+<text x="400" y="162" font-family="'Space Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="78" fill="#F2EEE8">AgentGuard AI</text>
+<text x="402" y="212" font-family="'Space Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="28" fill="#A39E98">Intelligent control plane for autonomous AI agents</text>
+<text x="402" y="262" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="18" fill="#E0662B">gateway / routing / security / human approval / observability</text>
+<line x1="402" y1="232" x2="1180" y2="232" stroke="#fff" stroke-opacity=".1"/>
+</svg>
